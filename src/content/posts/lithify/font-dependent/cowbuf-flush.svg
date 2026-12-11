@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="912" viewBox="0 0 1240 912" role="img" aria-labelledby="title desc">
+  <title id="title">Timeline of COW Buffer Flush</title>
+  <desc id="desc">Time runs downward. Colored 1 means set and gray 0 means unset. Before flush, Dirty is set. Starting flush clears Dirty, sets Flushing, and shares the buffer with the flush task. The old buffer is annotated with the piece state at flush start. The cache and flush task share one pair of status bits. A concurrent write sets Dirty before copying the buffer and writing bytes. The flush task writes the old bytes to storage. On success, Flushing clears in both cases and only the rewritten piece keeps Dirty. Solid gray arrows show memory references. Vertical purple dashed arrows show writes to storage.</desc>
+  <style>
+    text {
+      font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif;
+      font-weight: 700;
+    }
+    .caption text {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 400;
+    }
+  </style>
+  <defs>
+    <marker id="reference-tip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="data-tip" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 10 6 1 11Z" fill="#7952b3"/>
+    </marker>
+    <marker id="copy-tip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#4c7da9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="write-tip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#b8893f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+    <pattern id="dirty-piece-fill" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#fff7e0"/>
+      <path d="M-2 2 2-2M0 8 8 0M6 10 10 6" stroke="#f1d79c" stroke-width="1.2"/>
+    </pattern>
+
+    <path id="reference" d="M0 10v28" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" marker-end="url(#reference-tip)"/>
+    <rect id="buffer-with-flags" x="-64" width="128" height="60" rx="8" stroke-width="1.5"/>
+    <rect id="dirty-bit" x="-24" y="32" width="48" height="20" rx="4"/>
+    <rect id="flushing-bit" x="-33" y="32" width="66" height="20" rx="4"/>
+    <g id="flushing-set">
+      <use href="#flushing-bit" fill="#f0e8fa" stroke="#c1aadb"/>
+      <text y="46" font-size="14" fill="#56398c">Flushing 1</text>
+    </g>
+    <g id="flushing-unset">
+      <use href="#flushing-bit" fill="#eef0f3" stroke="#cbd5e1"/>
+      <text y="46" font-size="14" fill="#586579">Flushing 0</text>
+    </g>
+    <g id="dirty-set">
+      <use href="#dirty-bit" fill="#fdeacc" stroke="#d9b376"/>
+      <text y="46" font-size="14" fill="#795223">Dirty 1</text>
+    </g>
+    <g id="dirty-unset">
+      <use href="#dirty-bit" fill="#eef0f3" stroke="#cbd5e1"/>
+      <text y="46" font-size="14" fill="#586579">Dirty 0</text>
+    </g>
+    <g id="dirty-and-flushing">
+      <use href="#dirty-set" x="-36"/>
+      <use href="#flushing-set" x="26"/>
+    </g>
+    <g id="clean-piece">
+      <use href="#buffer-with-flags" fill="#dbeaf8" stroke="#648db2"/>
+      <text y="22">Piece</text>
+      <use href="#dirty-unset" x="-36"/>
+      <use href="#flushing-unset" x="26"/>
+    </g>
+    <g id="flushing-piece">
+      <use href="#buffer-with-flags" fill="#dbeaf8" stroke="#648db2"/>
+      <text y="22">Piece</text>
+      <use href="#dirty-unset" x="-36"/>
+      <use href="#flushing-set" x="26"/>
+    </g>
+    <g id="dirty-piece">
+      <use href="#buffer-with-flags" fill="url(#dirty-piece-fill)" stroke="#c9a35c"/>
+      <text y="22" fill="#795223">Dirty piece</text>
+    </g>
+    <g id="before-flush">
+      <text>Cache</text>
+      <use href="#reference"/>
+      <use href="#buffer-with-flags" y="46" fill="#dbeaf8" stroke="#648db2"/>
+      <text y="68">Piece</text>
+      <use href="#dirty-set" x="-36" y="46"/>
+      <use href="#flushing-unset" x="26" y="46"/>
+    </g>
+    <g id="shared">
+      <text x="-62">Cache</text>
+      <text x="62">Flush task</text>
+      <g fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" marker-end="url(#reference-tip)">
+        <path d="M-62 10-18 38"/>
+        <path d="M62 10 18 38"/>
+      </g>
+      <use href="#flushing-piece" y="46"/>
+    </g>
+    <g id="storage">
+      <path d="M-39 8v26c0 4 17.5 8 39 8s39-4 39-8V8" fill="#f3edfd" stroke="#8b75b5" stroke-width="1.5"/>
+      <path d="M-39 21c0 4 17.5 8 39 8s39-4 39-8" fill="none" stroke="#8b75b5" stroke-width="1.5"/>
+      <ellipse cy="8" rx="39" ry="8" fill="#f9f6fe" stroke="#8b75b5" stroke-width="1.5"/>
+      <text y="67">Storage</text>
+    </g>
+  </defs>
+
+  <rect width="1240" height="912" rx="16" fill="#fff"/>
+  <rect x="272" y="171" width="464" height="671" rx="16" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="756" y="171" width="420" height="671" rx="16" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M272 305H736m20 0h420M272 443H736m20 0h420M272 684H736m20 0h420" fill="none" stroke="#e2e8f0"/>
+
+  <path d="M77 181V833" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" marker-end="url(#reference-tip)"/>
+  <g fill="#fff" stroke="#64748b" stroke-width="1.8">
+    <circle cx="77" cy="250" r="4"/>
+    <circle cx="77" cy="388" r="4"/>
+    <circle cx="77" cy="535" r="4"/>
+    <circle cx="77" cy="774" r="4"/>
+  </g>
+
+  <g fill="none" stroke="#7952b3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#data-tip)">
+    <path d="M615 590V752"/>
+    <path d="M1056 590V752"/>
+    <path d="M274 877h33"/>
+  </g>
+  <path d="M64 877h33" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" marker-end="url(#reference-tip)"/>
+  <path d="M543 540H462" fill="none" stroke="#4c7da9" stroke-width="1.8" stroke-linecap="round" marker-end="url(#copy-tip)"/>
+  <path d="M390 590v22" fill="none" stroke="#b8893f" stroke-width="1.8" stroke-linecap="round" marker-end="url(#write-tip)"/>
+  <g class="caption" font-size="14" fill="#334155">
+    <text x="514" y="563" text-anchor="middle">COW</text>
+  </g>
+  <g fill="#f1f5f9" stroke="#94a3b8">
+    <circle cx="485" cy="558" r="8"/>
+    <circle cx="409" cy="501" r="8"/>
+    <circle cx="409" cy="602" r="8"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#334155">
+    <text x="485" y="562">1</text>
+    <text x="409" y="505">2</text>
+    <text x="409" y="606">3</text>
+  </g>
+
+  <g fill="#0f172a">
+    <text x="64" y="74" font-size="46">Timeline of COW Buffer Flush</text>
+    <g text-anchor="middle" font-size="30">
+      <text x="504" y="151">Write during flush</text>
+      <text x="966" y="151">Normal</text>
+    </g>
+    <g font-size="27">
+      <text x="96" y="258">Before flush</text>
+      <text x="96" y="396">Flush starts</text>
+      <text x="96" y="543">During flush</text>
+      <text x="96" y="782">Flush succeeds</text>
+    </g>
+    <g text-anchor="middle" font-size="22" fill="#334155">
+      <use href="#before-flush" x="499" y="193"/>
+      <use href="#before-flush" x="957" y="193"/>
+      <use href="#shared" x="499" y="332"/>
+      <use href="#shared" x="957" y="332"/>
+      <use href="#shared" x="1056" y="478"/>
+
+      <text x="390" y="478">Cache</text>
+      <use href="#reference" x="390" y="478"/>
+      <g transform="translate(390 524)">
+        <use href="#buffer-with-flags" fill="#dbeaf8" stroke="#648db2"/>
+        <text y="22">Piece copy</text>
+        <use href="#dirty-and-flushing"/>
+      </g>
+      <g transform="translate(390 618)">
+        <use href="#dirty-piece"/>
+        <use href="#dirty-and-flushing"/>
+      </g>
+      <text x="615" y="478">Flush task</text>
+      <use href="#reference" x="615" y="478"/>
+      <use href="#flushing-piece" x="615" y="524"/>
+
+      <text x="390" y="715">Cache</text>
+      <use href="#reference" x="390" y="715"/>
+      <g transform="translate(390 761)">
+        <use href="#dirty-piece"/>
+        <use href="#dirty-set" x="-36"/>
+        <use href="#flushing-unset" x="26"/>
+      </g>
+      <use href="#storage" x="615" y="761"/>
+
+      <text x="849" y="715">Cache</text>
+      <use href="#reference" x="849" y="715"/>
+      <use href="#clean-piece" x="849" y="761"/>
+      <use href="#storage" x="1056" y="761"/>
+    </g>
+    <g text-anchor="middle">
+      <use href="#dirty-set" x="690" y="835"/>
+      <use href="#dirty-unset" x="830" y="835"/>
+    </g>
+  </g>
+
+  <g class="caption" font-size="16" fill="#475569">
+    <text x="64" y="109">Cache writes proceed during flush</text>
+    <text x="77" y="165" text-anchor="middle">Time</text>
+    <g font-size="14">
+      <text x="423" y="498" fill="#0f172a">
+        <tspan x="423">Point to</tspan>
+        <tspan x="423" dy="16">copied piece</tspan>
+      </text>
+      <text x="423" y="607" fill="#9a6b22">Write bytes</text>
+    </g>
+    <g text-anchor="middle" fill="#56398c">
+      <rect x="591" y="628" width="48" height="22" fill="#fbfcfe"/>
+      <text x="615" y="645">Write</text>
+      <rect x="1032" y="628" width="48" height="22" fill="#fbfcfe"/>
+      <text x="1056" y="645">Write</text>
+    </g>
+    <text x="110" y="882">Memory reference</text>
+    <text x="320" y="882" fill="#56398c">Data written to storage</text>
+    <text x="725" y="882">Bit set</text>
+    <text x="865" y="882">Bit unset</text>
+    <text x="1176" y="882" text-anchor="end">One bit pair per piece</text>
+  </g>
+</svg>

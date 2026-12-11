@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="460" viewBox="0 0 1240 460" role="img" aria-labelledby="title desc">
+  <title id="title">Cache Design</title>
+  <desc id="desc">Transmit Managers for Torrents A, B and C borrow buffers from the shared Cache Manager, which replies with a buffer lease. Each occupied slot is labeled with its torrent letter. The legend shows the colors for clear, dirty, flushing and empty slots. The Cache Manager coordinates background flushes to storage and reads from storage.</desc>
+  <style>
+    text {
+      font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif;
+      font-weight: 700;
+      fill: #334155;
+    }
+    .title { fill: #0f172a; }
+    .caption {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      fill: #475569;
+    }
+    .io-label { fill: #69479d; }
+    .clear { fill: #edf8d6; stroke: #8bad56; }
+    .dirty { fill: #fff0cb; stroke: #c9a35c; }
+    .flushing { fill: #eae1f8; stroke: #ad92cf; }
+    .empty { fill: #f8fafc; stroke: #94a3b8; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="borrow-tip" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="m3 1.5 6 4.5-6 4.5" fill="none" stroke="#4c7da9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="io-tip" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="m3 1.5 6 4.5-6 4.5" fill="none" stroke="#7952b3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <rect id="task" width="160" height="46" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect id="slot" width="64" height="46" rx="7" stroke-width="1.5"/>
+    <rect id="key" width="24" height="17" rx="4" stroke-width="1.5"/>
+  </defs>
+
+  <rect width="1240" height="460" rx="16" fill="#fff"/>
+  <text class="title" x="64" y="74" font-size="46">Cache Design</text>
+
+  <g text-anchor="middle" font-size="30">
+    <text x="174" y="137">Transmit Managers</text>
+    <text x="658" y="137">Cache Manager</text>
+    <text x="1088" y="137">Storage</text>
+  </g>
+
+  <rect x="76" y="165" width="196" height="194" rx="14" fill="#e6f1fb" stroke="#9ebcda" stroke-width="1.5"/>
+  <use href="#task" x="94" y="183"/>
+  <use href="#task" x="94" y="239"/>
+  <use href="#task" x="94" y="295"/>
+  <g text-anchor="middle" font-size="24">
+    <text x="174" y="214">Torrent Task A</text>
+    <text x="174" y="270">Torrent Task B</text>
+    <text x="174" y="326">Torrent Task C</text>
+  </g>
+
+  <rect x="458" y="165" width="400" height="194" rx="14" fill="#f3f8fd" stroke="#a9c5df" stroke-width="1.5"/>
+  <g transform="translate(478 183)" text-anchor="middle" font-size="24">
+    <use href="#slot" x="0" class="clear"/>
+    <use href="#slot" x="74" class="dirty"/>
+    <use href="#slot" x="148" class="flushing"/>
+    <use href="#slot" x="222" class="clear"/>
+    <use href="#slot" x="296" class="empty"/>
+    <text x="32" y="31">A</text>
+    <text x="106" y="31">B</text>
+    <text x="180" y="31">C</text>
+    <text x="254" y="31">B</text>
+  </g>
+  <g transform="translate(478 239)" text-anchor="middle" font-size="24">
+    <use href="#slot" x="0" class="dirty"/>
+    <use href="#slot" x="74" class="flushing"/>
+    <use href="#slot" x="148" class="dirty"/>
+    <use href="#slot" x="222" class="clear"/>
+    <use href="#slot" x="296" class="dirty"/>
+    <text x="32" y="31">C</text>
+    <text x="106" y="31">A</text>
+    <text x="180" y="31">B</text>
+    <text x="254" y="31">C</text>
+    <text x="328" y="31">A</text>
+  </g>
+  <g transform="translate(478 295)" text-anchor="middle" font-size="24">
+    <use href="#slot" x="0" class="clear"/>
+    <use href="#slot" x="74" class="flushing"/>
+    <use href="#slot" x="148" class="clear"/>
+    <use href="#slot" x="222" class="empty"/>
+    <use href="#slot" x="296" class="flushing"/>
+    <text x="32" y="31">B</text>
+    <text x="106" y="31">C</text>
+    <text x="180" y="31">A</text>
+    <text x="328" y="31">B</text>
+  </g>
+  <text class="caption" x="658" y="384" text-anchor="middle">512 KiB per slot</text>
+
+  <g fill="none" stroke="#4c7da9" stroke-width="2" stroke-linecap="round" marker-end="url(#borrow-tip)">
+    <path d="M289 234H441"/>
+    <path d="M441 294H289"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="caption" x="365" y="219">Borrow</text>
+    <text class="caption" x="365" y="279">Return buffer lease</text>
+  </g>
+
+  <g transform="translate(1088 224)" fill="#f0e8fa" stroke="#8b75b5" stroke-width="2.5">
+    <path d="M-55 0v64c0 8 24.6 15 55 15s55-7 55-15V0Z"/>
+    <path d="M-55 21c0 8 24.6 15 55 15s55-7 55-15M-55 42c0 8 24.6 15 55 15s55-7 55-15" fill="none"/>
+    <ellipse rx="55" ry="15" fill="#f9f6fe"/>
+  </g>
+
+  <g fill="none" stroke="#7952b3" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#io-tip)">
+    <path d="M875 234H1016"/>
+    <path d="M1016 294H875"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="caption io-label" x="945.5" y="219">Background flush</text>
+    <text class="caption io-label" x="945.5" y="279">Background read</text>
+  </g>
+
+  <use href="#key" x="442" y="414" class="clear"/>
+  <text class="caption" x="475" y="428">Clear</text>
+  <use href="#key" x="539" y="414" class="dirty"/>
+  <text class="caption" x="572" y="428">Dirty</text>
+  <use href="#key" x="633" y="414" class="flushing"/>
+  <text class="caption" x="666" y="428">Flushing</text>
+  <use href="#key" x="751" y="414" class="empty"/>
+  <text class="caption" x="784" y="428">Empty</text>
+</svg>

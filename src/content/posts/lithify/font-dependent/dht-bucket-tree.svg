@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="900" viewBox="0 0 1240 900" role="img" aria-labelledby="title desc">
+  <title id="title">DHT · Buckets as a Tree</title>
+  <desc id="desc">A 4-bit ID space drawn as a binary tree, left branch 0 and right branch 1. Our ID is 1011; its path from the root is drawn in indigo. Every branch that leaves our path is one bucket, shown in its own color. Bucket 0 is the blue half 0xxx, whose first bit differs: 8 IDs at distance 8 to 15. Bucket 1 is the green quarter 11xx: 4 IDs at distance 4 to 7. Bucket 2 is the yellow pair 100x: distance 2 to 3. Bucket 3 is the purple leaf 1010: distance 1. The row under the IDs gives each ID's XOR distance to us.</desc>
+  <style>
+    text { font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif; font-weight: 700; fill: #334155; }
+    .caption, .caption text { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 16px; fill: #64748b; }
+    .ink { fill: #0f172a; } .sub { fill: #475569; } .muted, .muted text { fill: #64748b; } .accent { fill: #3730a3; }
+    .group { fill: #fbfcfe; stroke: #cbd5e1; stroke-width: 1.5; }
+    .id { font-size: 20px; text-anchor: middle; }
+  </style>
+
+  <rect width="1240" height="900" rx="16" fill="#fff"/>
+  <text class="ink" x="64" y="70" font-size="46">DHT · Buckets as a Tree</text>
+  <text class="sub" x="64" y="112" font-size="27">Each branch off our path is one bucket</text>
+
+  <rect class="group" x="64" y="150" width="1112" height="500" rx="16"/>
+  <text class="ink" x="92" y="192" font-size="30">4-bit IDs · our ID 1011</text>
+  <text class="caption" x="92" y="218">Left = 0 · right = 1</text>
+  <path d="M712.5 240L492.5 310" stroke="#648db2" stroke-width="2"/>
+  <path d="M712.5 240L932.5 310" stroke="#6366f1" stroke-width="3"/>
+  <path d="M492.5 310L382.5 380" stroke="#648db2" stroke-width="2"/>
+  <path d="M492.5 310L602.5 380" stroke="#648db2" stroke-width="2"/>
+  <path d="M932.5 310L822.5 380" stroke="#6366f1" stroke-width="3"/>
+  <path d="M932.5 310L1042.5 380" stroke="#6e9d39" stroke-width="2"/>
+  <path d="M382.5 380L327.5 450" stroke="#648db2" stroke-width="2"/>
+  <path d="M382.5 380L437.5 450" stroke="#648db2" stroke-width="2"/>
+  <path d="M602.5 380L547.5 450" stroke="#648db2" stroke-width="2"/>
+  <path d="M602.5 380L657.5 450" stroke="#648db2" stroke-width="2"/>
+  <path d="M822.5 380L767.5 450" stroke="#c89d60" stroke-width="2"/>
+  <path d="M822.5 380L877.5 450" stroke="#6366f1" stroke-width="3"/>
+  <path d="M1042.5 380L987.5 450" stroke="#6e9d39" stroke-width="2"/>
+  <path d="M1042.5 380L1097.5 450" stroke="#6e9d39" stroke-width="2"/>
+  <path d="M327.5 450L300.0 503" stroke="#648db2" stroke-width="2"/>
+  <path d="M327.5 450L355.0 503" stroke="#648db2" stroke-width="2"/>
+  <path d="M437.5 450L410.0 503" stroke="#648db2" stroke-width="2"/>
+  <path d="M437.5 450L465.0 503" stroke="#648db2" stroke-width="2"/>
+  <path d="M547.5 450L520.0 503" stroke="#648db2" stroke-width="2"/>
+  <path d="M547.5 450L575.0 503" stroke="#648db2" stroke-width="2"/>
+  <path d="M657.5 450L630.0 503" stroke="#648db2" stroke-width="2"/>
+  <path d="M657.5 450L685.0 503" stroke="#648db2" stroke-width="2"/>
+  <path d="M767.5 450L740.0 503" stroke="#c89d60" stroke-width="2"/>
+  <path d="M767.5 450L795.0 503" stroke="#c89d60" stroke-width="2"/>
+  <path d="M877.5 450L850.0 503" stroke="#8b75b5" stroke-width="2"/>
+  <path d="M877.5 450L905.0 503" stroke="#6366f1" stroke-width="3"/>
+  <path d="M987.5 450L960.0 503" stroke="#6e9d39" stroke-width="2"/>
+  <path d="M987.5 450L1015.0 503" stroke="#6e9d39" stroke-width="2"/>
+  <path d="M1097.5 450L1070.0 503" stroke="#6e9d39" stroke-width="2"/>
+  <path d="M1097.5 450L1125.0 503" stroke="#6e9d39" stroke-width="2"/>
+  <circle cx="712.5" cy="240" r="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <circle cx="492.5" cy="310" r="8" fill="#b9d8fa" stroke="#648db2" stroke-width="2"/>
+  <circle cx="932.5" cy="310" r="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <circle cx="382.5" cy="380" r="8" fill="#b9d8fa" stroke="#648db2" stroke-width="2"/>
+  <circle cx="602.5" cy="380" r="8" fill="#b9d8fa" stroke="#648db2" stroke-width="2"/>
+  <circle cx="822.5" cy="380" r="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <circle cx="1042.5" cy="380" r="8" fill="#a7d96c" stroke="#6e9d39" stroke-width="2"/>
+  <circle cx="327.5" cy="450" r="8" fill="#b9d8fa" stroke="#648db2" stroke-width="2"/>
+  <circle cx="437.5" cy="450" r="8" fill="#b9d8fa" stroke="#648db2" stroke-width="2"/>
+  <circle cx="547.5" cy="450" r="8" fill="#b9d8fa" stroke="#648db2" stroke-width="2"/>
+  <circle cx="657.5" cy="450" r="8" fill="#b9d8fa" stroke="#648db2" stroke-width="2"/>
+  <circle cx="767.5" cy="450" r="8" fill="#f9d399" stroke="#c89d60" stroke-width="2"/>
+  <circle cx="877.5" cy="450" r="10" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <circle cx="987.5" cy="450" r="8" fill="#a7d96c" stroke="#6e9d39" stroke-width="2"/>
+  <circle cx="1097.5" cy="450" r="8" fill="#a7d96c" stroke="#6e9d39" stroke-width="2"/>
+  <text x="92" y="527" font-size="22">Node ID</text><text class="muted" x="92" y="582" font-size="22">Distance to us</text>
+  <rect x="276" y="503" width="48" height="34" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text class="id" x="300" y="528">0000</text>
+  <rect x="331" y="503" width="48" height="34" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text class="id" x="355" y="528">0001</text>
+  <rect x="386" y="503" width="48" height="34" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text class="id" x="410" y="528">0010</text>
+  <rect x="441" y="503" width="48" height="34" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text class="id" x="465" y="528">0011</text>
+  <rect x="496" y="503" width="48" height="34" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text class="id" x="520" y="528">0100</text>
+  <rect x="551" y="503" width="48" height="34" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text class="id" x="575" y="528">0101</text>
+  <rect x="606" y="503" width="48" height="34" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text class="id" x="630" y="528">0110</text>
+  <rect x="661" y="503" width="48" height="34" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text class="id" x="685" y="528">0111</text>
+  <rect x="716" y="503" width="48" height="34" rx="6" fill="#f9d399" stroke="#c89d60" stroke-width="1.5"/><text class="id" x="740" y="528">1000</text>
+  <rect x="771" y="503" width="48" height="34" rx="6" fill="#f9d399" stroke="#c89d60" stroke-width="1.5"/><text class="id" x="795" y="528">1001</text>
+  <rect x="826" y="503" width="48" height="34" rx="6" fill="#eae1f8" stroke="#8b75b5" stroke-width="1.5"/><text class="id" x="850" y="528">1010</text>
+  <rect x="881" y="503" width="48" height="34" rx="6" fill="#eef2ff" stroke="#6366f1" stroke-width="2.5"/><text class="id accent" x="905" y="528">1011</text>
+  <rect x="936" y="503" width="48" height="34" rx="6" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.5"/><text class="id" x="960" y="528">1100</text>
+  <rect x="991" y="503" width="48" height="34" rx="6" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.5"/><text class="id" x="1015" y="528">1101</text>
+  <rect x="1046" y="503" width="48" height="34" rx="6" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.5"/><text class="id" x="1070" y="528">1110</text>
+  <rect x="1101" y="503" width="48" height="34" rx="6" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.5"/><text class="id" x="1125" y="528">1111</text>
+  <text class="id muted" y="582"><tspan x="300">11</tspan><tspan x="355">10</tspan><tspan x="410">9</tspan><tspan x="465">8</tspan><tspan x="520">15</tspan><tspan x="575">14</tspan><tspan x="630">13</tspan><tspan x="685">12</tspan><tspan x="740">3</tspan><tspan x="795">2</tspan><tspan x="850">1</tspan><tspan x="905">0</tspan><tspan x="960">7</tspan><tspan x="1015">6</tspan><tspan x="1070">5</tspan><tspan x="1125">4</tspan></text>
+  <path d="M278 598V606H707V598" fill="none" stroke="#648db2" stroke-width="2"/><text x="492.5" y="632" text-anchor="middle" font-size="20">Bucket 0</text>
+  <path d="M718 598V606H817V598" fill="none" stroke="#c89d60" stroke-width="2"/><text x="767.5" y="632" text-anchor="middle" font-size="20">Bucket 2</text>
+  <path d="M828 598V606H872V598" fill="none" stroke="#8b75b5" stroke-width="2"/><text x="850.0" y="632" text-anchor="middle" font-size="20">Bucket 3</text>
+  <path d="M938 598V606H1147V598" fill="none" stroke="#6e9d39" stroke-width="2"/><text x="1042.5" y="632" text-anchor="middle" font-size="20">Bucket 1</text>
+  <text class="accent" x="905" y="632" text-anchor="middle" font-size="20">Us</text>
+
+  <rect class="group" x="64" y="682" width="1112" height="150" rx="16"/>
+  <rect x="92" y="710" width="28" height="28" rx="6" fill="#b9d8fa" stroke="#648db2" stroke-width="1.5"/><text x="134" y="732" font-size="24">Bucket 0 · Shares 0 bits</text><text class="caption" x="134" y="754">8 IDs · distance 8–15</text>
+  <rect x="648" y="710" width="28" height="28" rx="6" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.5"/><text x="690" y="732" font-size="24">Bucket 1 · Shares 1 bit</text><text class="caption" x="690" y="754">4 IDs · distance 4–7</text>
+  <rect x="92" y="766" width="28" height="28" rx="6" fill="#f9d399" stroke="#c89d60" stroke-width="1.5"/><text x="134" y="788" font-size="24">Bucket 2 · Shares 2 bits</text><text class="caption" x="134" y="810">2 IDs · distance 2–3</text>
+  <rect x="648" y="766" width="28" height="28" rx="6" fill="#eae1f8" stroke="#8b75b5" stroke-width="1.5"/><text x="690" y="788" font-size="24">Bucket 3 · Shares 3 bits</text><text class="caption" x="690" y="810">1 ID · distance 1</text>
+
+  <path d="M64 868H104" stroke="#6366f1" stroke-width="3"/><text x="116" y="876" font-size="22">Our path</text>
+</svg>

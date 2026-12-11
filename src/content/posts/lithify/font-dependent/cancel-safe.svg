@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1394" viewBox="0 0 1440 1394" role="img" aria-labelledby="title desc">
+  <title id="title">Cancel-Safe Recv</title>
+  <desc id="desc">Three panels share one timeline; hollow circles mark events. The peer sends a header and a 16 KiB body slowly, then the next message; GetIoMsg and ReportStat arrive mid-body. Body tone is the offset the lane believes it is at, light at 0 and dark at 16 KiB. Approach 1: one blocking read spans the whole body, so both commands wait until it returns. Approach 2: select! serves each command on arrival but drops the read future after 12 KiB; the next read takes the tail as a new header and a body from offset 0, drawn light with a red hatch. Solution: parse state and the 12 KiB live in the struct, so the read resumes at 12 KiB and the next message parses cleanly.</desc>
+  <style>
+    text { font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif; font-weight: 700; fill: #334155; }
+    .annot { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 16px; fill: #64748b; }
+    .title { font-size: 46px; fill: #0f172a; }
+    .ptitle { font-size: 28px; fill: #0f172a; }
+    .ink { fill: #0f172a; }
+    .sub { fill: #475569; }
+    .accent { fill: #3730a3; }
+    .white { fill: #fff; }
+    .errtext { fill: #b91c1c; }
+    .panel { fill: #fbfcfe; stroke: #cbd5e1; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #64748b; stroke-width: 2; }
+    .div { fill: none; stroke: #64748b; stroke-width: 1; }
+    .hdr { fill: #b9d8fa; }
+    .cmd { fill: #eef2ff; stroke: #6366f1; stroke-width: 2; }
+    .cmdq { fill: #eef2ff; stroke: #6366f1; stroke-width: 2; stroke-dasharray: 4 3; }
+    .drop { fill: none; stroke: #b91c1c; stroke-width: 3.5; stroke-linecap: round; }
+    .dropn { fill: none; stroke: #475569; stroke-width: 3.5; stroke-linecap: round; }
+    .flow { fill: none; stroke: #6366f1; stroke-width: 2; }
+    .restart { fill: none; stroke: #b91c1c; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .resume { fill: none; stroke: #6e9d39; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .axis { fill: none; stroke: #94a3b8; stroke-width: 1.5; }
+    .event { fill: #fff; stroke: #64748b; stroke-width: 1.8; }
+  </style>
+  <defs>
+    <!-- tone = offset: 0 K #fffdf6 · 7.2 K #fbe5a4 · 12 K #f8cf69 · 16 K #eeb63c -->
+    <!-- slow peer body: 12 K reached at x=572, last 4 K trickles in until x=930 -->
+    <linearGradient id="pg16" gradientUnits="userSpaceOnUse" x1="260" y1="0" x2="930" y2="0">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset="0.279" stop-color="#fbe5a4"/><stop offset="0.466" stop-color="#f8cf69"/><stop offset="1" stop-color="#eeb63c"/>
+    </linearGradient>
+    <linearGradient id="pg12" gradientUnits="userSpaceOnUse" x1="260" y1="0" x2="572" y2="0">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset="0.6" stop-color="#fbe5a4"/><stop offset="1" stop-color="#f8cf69"/>
+    </linearGradient>
+    <linearGradient id="pg4" gradientUnits="userSpaceOnUse" x1="784" y1="0" x2="930" y2="0">
+      <stop offset="0" stop-color="#f8cf69"/><stop offset="1" stop-color="#eeb63c"/>
+    </linearGradient>
+    <linearGradient id="pgB" gradientUnits="userSpaceOnUse" x1="980" y1="0" x2="1210" y2="0">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset="0.45" stop-color="#fbe5a4"/><stop offset="0.75" stop-color="#f8cf69"/><stop offset="1" stop-color="#eeb63c"/>
+    </linearGradient>
+    <linearGradient id="pgN">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset="0.45" stop-color="#fbe5a4"/><stop offset="0.75" stop-color="#f8cf69"/><stop offset="1" stop-color="#eeb63c"/>
+    </linearGradient>
+    <!-- desynced body: believed offset restarts at 0 on the 13 K tail, ~2.6 K at the real header, then +16 K -->
+    <linearGradient id="pgF" gradientUnits="userSpaceOnUse" x1="834" y1="0" x2="1210" y2="0">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset="0.255" stop-color="#fdf5dd"/><stop offset="0.388" stop-color="#fdf5dd"/><stop offset="0.564" stop-color="#fbe5a4"/><stop offset="0.747" stop-color="#f8cf69"/><stop offset="0.902" stop-color="#eeb63c"/><stop offset="1" stop-color="#eeb63c"/>
+    </linearGradient>
+    <pattern id="hatchErr" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#fef2f2" fill-opacity="0.35"/>
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#b91c1c" stroke-width="1.7" stroke-opacity="0.55"/>
+    </pattern>
+    <clipPath id="c-p1"><rect x="210" y="108" width="720" height="56" rx="6"/></clipPath>
+    <clipPath id="c-p2"><rect x="930" y="108" width="280" height="56" rx="6"/></clipPath>
+    <clipPath id="c-r1"><rect x="210" y="204" width="720" height="56" rx="6"/></clipPath>
+    <clipPath id="c-r2"><rect x="1138" y="204" width="180" height="56" rx="6"/></clipPath>
+    <clipPath id="c-q1"><rect x="210" y="204" width="362" height="56" rx="6"/></clipPath>
+    <clipPath id="c-q2"><rect x="930" y="204" width="280" height="56" rx="6"/></clipPath>
+    <clipPath id="c-f"><rect x="784" y="204" width="426" height="56" rx="6"/></clipPath>
+    <marker id="m-axis" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 1 11 6 0 11z" fill="#94a3b8"/></marker>
+    <marker id="m-flow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M1 1 7 4.5 1 8" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="m-err" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M1 1 7 4.5 1 8" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="m-ok" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M1 1 7 4.5 1 8" fill="none" stroke="#6e9d39" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <path id="x" class="drop" d="M-7 -7 7 7M7 -7 -7 7"/>
+    <path id="xn" class="dropn" d="M-7 -7 7 7M7 -7 -7 7"/>
+
+    <!-- per-panel scaffold: timeline, shared events, lane names -->
+    <g id="scaffold">
+      <line class="axis" x1="210" y1="92" x2="1344" y2="92" marker-end="url(#m-axis)"/>
+      <circle class="event" cx="210" cy="92" r="5"/>
+      <circle class="event" cx="580" cy="92" r="5"/>
+      <circle class="event" cx="680" cy="92" r="5"/>
+      <circle class="event" cx="930" cy="92" r="5"/>
+      <text class="sub" x="196" y="99" font-size="20" text-anchor="end">time</text>
+      <text class="sub" x="196" y="142" font-size="20" text-anchor="end">peer sends</text>
+      <text class="sub" x="196" y="238" font-size="20" text-anchor="end">recv task</text>
+      <text class="sub" x="196" y="323" font-size="20" text-anchor="end">ctrl queue</text>
+    </g>
+
+    <!-- peer lane: one slow 16 KiB body, then the next message -->
+    <g id="peer">
+      <g clip-path="url(#c-p1)">
+        <rect class="hdr" x="210" y="108" width="50" height="56"/>
+        <rect fill="url(#pg16)" x="260" y="108" width="670" height="56"/>
+      </g>
+      <path class="div" d="M260 108V164"/>
+      <rect class="frame" x="210" y="108" width="720" height="56" rx="6"/>
+      <g clip-path="url(#c-p2)">
+        <rect class="hdr" x="930" y="108" width="50" height="56"/>
+        <rect fill="url(#pgB)" x="980" y="108" width="230" height="56"/>
+      </g>
+      <path class="div" d="M980 108V164"/>
+      <rect class="frame" x="930" y="108" width="280" height="56" rx="6"/>
+      <text class="ink" x="235" y="141" font-size="18" text-anchor="middle">hdr</text>
+      <text class="ink" x="595" y="142" font-size="20" text-anchor="middle">0-16 KiB</text>
+      <text class="ink" x="955" y="141" font-size="18" text-anchor="middle">hdr</text>
+      <text class="ink" x="1095" y="141" font-size="18" text-anchor="middle">0-16 KiB</text>
+    </g>
+
+    <!-- read until the future is dropped: header + 12 KiB -->
+    <g id="recv12">
+      <g clip-path="url(#c-q1)">
+        <rect class="hdr" x="210" y="204" width="50" height="56"/>
+        <rect fill="url(#pg12)" x="260" y="204" width="312" height="56"/>
+      </g>
+      <path class="div" d="M260 204V260"/>
+      <rect class="frame" x="210" y="204" width="362" height="56" rx="6"/>
+      <text class="ink" x="235" y="237" font-size="18" text-anchor="middle">hdr</text>
+      <text class="ink" x="416" y="238" font-size="20" text-anchor="middle">0-12 KiB</text>
+    </g>
+
+    <!-- commands served on arrival (select!) -->
+    <g id="served">
+      <rect class="cmd" x="580" y="204" width="92" height="56" rx="6"/>
+      <rect class="cmd" x="680" y="204" width="96" height="56" rx="6"/>
+      <text class="accent" x="626" y="238" font-size="20" text-anchor="middle">GetIoMsg</text>
+      <text class="accent" x="728" y="238" font-size="20" text-anchor="middle">ReportStat</text>
+      <path class="flow" d="M626 300V260" marker-end="url(#m-flow)"/>
+      <path class="flow" d="M728 300V260" marker-end="url(#m-flow)"/>
+    </g>
+
+    <!-- command arrivals -->
+    <g id="queue">
+      <rect class="cmdq" x="580" y="300" width="92" height="34" rx="6"/>
+      <rect class="cmdq" x="680" y="300" width="96" height="34" rx="6"/>
+      <text class="accent" x="626" y="323" font-size="16" text-anchor="middle">GetIoMsg</text>
+      <text class="accent" x="728" y="323" font-size="16" text-anchor="middle">ReportStat</text>
+    </g>
+  </defs>
+
+  <rect width="1440" height="1394" rx="16" fill="#fff"/>
+  <text class="title" x="64" y="70">Cancel-Safe Recv</text>
+
+  <!-- ================= Approach 1: blocking read ================= -->
+  <g transform="translate(0 100)">
+    <rect class="panel" x="64" y="0" width="1312" height="366" rx="16"/>
+    <text class="ptitle" x="88" y="40">Approach 1 · Blocking read</text>
+    <text class="annot" x="88" y="66" font-size="17">Commands wait for the whole message</text>
+    <use href="#scaffold"/>
+    <circle class="event" cx="1038" cy="92" r="5"/>
+    <circle class="event" cx="1138" cy="92" r="5"/>
+    <use href="#peer"/>
+
+    <!-- one read call spans the slow body -->
+    <g clip-path="url(#c-r1)">
+      <rect class="hdr" x="210" y="204" width="50" height="56"/>
+      <rect fill="url(#pg16)" x="260" y="204" width="670" height="56"/>
+    </g>
+    <path class="div" d="M260 204V260"/>
+    <rect class="frame" x="210" y="204" width="720" height="56" rx="6"/>
+    <text class="ink" x="235" y="237" font-size="18" text-anchor="middle">hdr</text>
+    <text class="ink" x="595" y="238" font-size="20" text-anchor="middle">0-16 KiB</text>
+
+    <!-- queued commands drained only after the read returns -->
+    <rect class="cmd" x="938" y="204" width="92" height="56" rx="6"/>
+    <rect class="cmd" x="1038" y="204" width="92" height="56" rx="6"/>
+    <text class="accent" x="984" y="238" font-size="20" text-anchor="middle">GetIoMsg</text>
+    <text class="accent" x="1084" y="238" font-size="20" text-anchor="middle">ReportStat</text>
+    <use href="#queue"/>
+    <path class="flow" d="M776 314H984V260" marker-end="url(#m-flow)"/>
+    <path class="flow" d="M776 326H1084V260" marker-end="url(#m-flow)"/>
+
+    <!-- next message already buffered: read faster than it was sent -->
+    <g clip-path="url(#c-r2)">
+      <rect class="hdr" x="1138" y="204" width="50" height="56"/>
+      <rect fill="url(#pgN)" x="1188" y="204" width="130" height="56"/>
+    </g>
+    <path class="div" d="M1188 204V260"/>
+    <rect class="frame" x="1138" y="204" width="180" height="56" rx="6"/>
+    <text class="ink" x="1163" y="237" font-size="18" text-anchor="middle">hdr</text>
+    <text class="ink" x="1253" y="237" font-size="18" text-anchor="middle">0-16 KiB</text>
+  </g>
+
+  <!-- ================= Approach 2: naive select! ================= -->
+  <g transform="translate(0 496)">
+    <rect class="panel" x="64" y="0" width="1312" height="384" rx="16"/>
+    <text class="ptitle" x="88" y="40">Approach 2 · Naive select!</text>
+    <text class="annot" x="88" y="66" font-size="17">Commands served, partial read lost</text>
+    <use href="#scaffold"/>
+    <circle class="event" cx="784" cy="92" r="5"/>
+    <use href="#peer"/>
+
+    <use href="#recv12"/>
+    <use href="#x" x="572" y="232"/>
+    <use href="#served"/>
+    <use href="#queue"/>
+
+    <!-- desync: the tail is taken as a new header, then a body from offset 0 -->
+    <g clip-path="url(#c-f)">
+      <rect class="hdr" x="784" y="204" width="50" height="56"/>
+      <rect fill="url(#pgF)" x="834" y="204" width="376" height="56"/>
+      <rect fill="url(#hatchErr)" x="784" y="204" width="426" height="56"/>
+    </g>
+    <path class="div" d="M834 204V260"/>
+    <rect class="frame" x="784" y="204" width="426" height="56" rx="6"/>
+    <text class="ink" x="809" y="237" font-size="18" text-anchor="middle">hdr?</text>
+    <text class="ink" x="1022" y="238" font-size="20" text-anchor="middle">0-? KiB</text>
+    <text class="annot errtext" x="784" y="192">tail read as header</text>
+    <path class="restart" d="M540 260V352H784V264" marker-end="url(#m-err)"/>
+    <text class="annot errtext" x="662" y="372" font-size="15" text-anchor="middle">12 KiB offset lost, restart at 0</text>
+  </g>
+
+  <!-- ================= Solution: state in the struct ================= -->
+  <g transform="translate(0 910)">
+    <rect class="panel" x="64" y="0" width="1312" height="384" rx="16"/>
+    <text class="ptitle" x="88" y="40">Solution · State in struct</text>
+    <text class="annot" x="88" y="66" font-size="17">Partial read survives the drop</text>
+    <use href="#scaffold"/>
+    <circle class="event" cx="784" cy="92" r="5"/>
+    <use href="#peer"/>
+
+    <use href="#recv12"/>
+    <use href="#xn" x="572" y="232"/>
+    <use href="#served"/>
+    <use href="#queue"/>
+
+    <rect class="frame" style="fill:url(#pg4)" x="784" y="204" width="146" height="56" rx="6"/>
+    <text class="ink" x="857" y="237" font-size="17" text-anchor="middle">12-16 KiB</text>
+    <path class="resume" d="M540 260V352H784V264" marker-end="url(#m-ok)"/>
+    <text class="annot" x="662" y="372" font-size="15" text-anchor="middle">resume at 12 KiB</text>
+
+    <g clip-path="url(#c-q2)">
+      <rect class="hdr" x="930" y="204" width="50" height="56"/>
+      <rect fill="url(#pgB)" x="980" y="204" width="230" height="56"/>
+    </g>
+    <path class="div" d="M980 204V260"/>
+    <rect class="frame" x="930" y="204" width="280" height="56" rx="6"/>
+    <text class="ink" x="955" y="237" font-size="18" text-anchor="middle">hdr</text>
+    <text class="ink" x="1095" y="237" font-size="18" text-anchor="middle">0-16 KiB</text>
+  </g>
+
+  <!-- ================= Legend: 3 columns × 2 rows ================= -->
+  <g transform="translate(64 1322)">
+    <rect class="hdr" x="0" y="0" width="44" height="24" rx="4" stroke="#64748b" stroke-width="1.5"/>
+    <text class="annot" x="56" y="18">13 B header</text>
+    <rect fill="url(#pgN)" x="300" y="0" width="44" height="24" rx="4" stroke="#64748b" stroke-width="1.5"/>
+    <text class="annot" x="356" y="18">body · tone = read offset</text>
+    <rect fill="url(#hatchErr)" x="640" y="0" width="44" height="24" rx="4" stroke="#64748b" stroke-width="1.5"/>
+    <text class="annot" x="696" y="18">desynced parse</text>
+
+    <rect class="cmdq" x="0" y="40" width="44" height="24" rx="4"/>
+    <text class="annot" x="56" y="58">command arrives</text>
+    <rect class="cmd" x="300" y="40" width="44" height="24" rx="4"/>
+    <text class="annot" x="356" y="58">command handled</text>
+    <use href="#xn" x="662" y="52"/>
+    <text class="annot" x="696" y="58">read future dropped</text>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="760" viewBox="0 0 1240 760" role="img" aria-labelledby="title desc">
+  <title id="title">Block Request · Start to End</title>
+  <desc id="desc">Three sequence diagrams, time flows down. Left: we send requests A, B and C back to back; the peer returns block B first, then A, then C, so responses are matched by request, not by order. Middle: we cancel A before the peer has sent it; the peer drops A and, with the Fast extension, replies Reject A. Right: the peer has already sent block A when our cancel arrives; block A still reaches us after the cancel. In both cancel cases the request is still counted in flight until its reply or block arrives.</desc>
+  <style>
+    text { font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif; font-weight: 700; fill: #334155; }
+    .caption, .caption text { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 16px; fill: #64748b; }
+    .ink { fill: #0f172a; } .sub { fill: #475569; } .accent, .caption.accent { fill: #3730a3; } .alert, .caption.alert { fill: #c2410c; }
+    .group { fill: #fbfcfe; stroke: #cbd5e1; stroke-width: 1.5; }
+    .life { stroke: #cbd5e1; stroke-width: 2; }
+    .node { fill: #b9d8fa; stroke: #4e6f96; stroke-width: 2.5; }
+    .us { fill: #eef2ff; stroke: #6366f1; stroke-width: 2.5; }
+    .req { fill: none; stroke: #64748b; stroke-width: 1.8; marker-end: url(#arrow); }
+    .rej { fill: none; stroke: #64748b; stroke-width: 1.8; stroke-dasharray: 6 4; marker-end: url(#arrow); }
+    .blk { fill: none; stroke: #4e6f96; stroke-width: 2.5; marker-end: url(#blk-arrow); }
+    .cancel { fill: none; stroke: #c2410c; stroke-width: 1.8; marker-end: url(#out-arrow); }
+    .drop { fill: none; stroke: #c2410c; stroke-width: 3; stroke-linecap: round; }
+    .hold { fill: none; stroke: #6366f1; stroke-width: 2.5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M2 1 8 5 2 9" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="blk-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M2 1.5 9 6 2 10.5" fill="none" stroke="#4e6f96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="out-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M2 1 8 5 2 9" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <path id="x" class="drop" d="M-7 -7 7 7M7 -7 -7 7"/>
+  </defs>
+
+  <rect width="1240" height="760" rx="16" fill="#fff"/>
+  <text class="ink" x="64" y="70" font-size="46">Block Request · Start to End</text>
+  <text class="sub" x="64" y="112" font-size="27">Replies come in any order, a cancel may come too late</text>
+
+  <rect class="group" x="64" y="150" width="1112" height="520" rx="16"/>
+  <path d="M435 176V646M805 176V646" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="249" y="198" font-size="24" text-anchor="middle">Out of order</text>
+  <path class="life" d="M185 270V586M375 270V586"/>
+  <circle class="us" cx="185" cy="246" r="14"/><circle class="node" cx="375" cy="246" r="14"/>
+  <g font-size="22" text-anchor="end"><text x="161" y="254">Us</text></g><g font-size="22"><text x="399" y="254">Peer</text></g>
+  <text class="caption " x="249" y="628" text-anchor="middle">Matched by request, not by order</text>
+  <path class="req" d="M185 290L369 334"/>
+  <text class="caption" x="385" y="339">Req A</text>
+  <path class="req" d="M185 320L369 364"/>
+  <text class="caption" x="385" y="369">Req B</text>
+  <path class="req" d="M185 350L369 394"/>
+  <text class="caption" x="385" y="399">Req C</text>
+  <path class="blk" d="M375 400L191 444"/>
+  <text class="caption ink" x="280" y="412" text-anchor="middle">Block B</text>
+  <path class="blk" d="M375 448L191 492"/>
+  <text class="caption" x="280" y="460" text-anchor="middle">Block A</text>
+  <path class="blk" d="M375 496L191 540"/>
+  <text class="caption" x="280" y="508" text-anchor="middle">Block C</text>
+  <text x="620" y="198" font-size="24" text-anchor="middle">Cancel in time</text>
+  <path class="life" d="M556 270V586M746 270V586"/>
+  <circle class="us" cx="556" cy="246" r="14"/><circle class="node" cx="746" cy="246" r="14"/>
+  <g font-size="22" text-anchor="end"><text x="532" y="254">Us</text></g><g font-size="22"><text x="770" y="254">Peer</text></g>
+  <text class="caption " x="620" y="628" text-anchor="middle">Peer drops it · Fast ext replies Reject</text>
+  <path class="req" d="M556 290L740 334"/>
+  <text class="caption" x="651" y="302" text-anchor="middle">Req A</text>
+  <path class="cancel" d="M556 360L740 404"/>
+  <text class="caption alert" x="651" y="372" text-anchor="middle">Cancel A</text>
+  <use href="#x" x="746" y="404"/><text class="caption alert" x="732" y="428" text-anchor="end">Drop A</text>
+  <path class="rej" d="M746 440L562 484"/>
+  <text class="caption" x="651" y="452" text-anchor="middle">Reject A</text>
+  <path class="hold" d="M548 360H542V484H548"/>
+  <g class="caption accent" text-anchor="end"><text x="534" y="420">Still</text><text x="534" y="438">in flight</text></g>
+  <text x="990" y="198" font-size="24" text-anchor="middle">Cancel too late</text>
+  <path class="life" d="M926 270V586M1116 270V586"/>
+  <circle class="us" cx="926" cy="246" r="14"/><circle class="node" cx="1116" cy="246" r="14"/>
+  <g font-size="22" text-anchor="end"><text x="902" y="254">Us</text></g><g font-size="22"><text x="1140" y="254">Peer</text></g>
+  <text class="caption " x="990" y="628" text-anchor="middle">Block arrives after cancel · keep if still needed</text>
+  <path class="req" d="M926 290L1110 334"/>
+  <text class="caption" x="1021" y="302" text-anchor="middle">Req A</text>
+  <text class="caption" x="1106" y="356" text-anchor="end">Already sent</text>
+  <path class="blk" d="M1116 366L932 476"/>
+  <text class="caption" x="1002" y="488" text-anchor="middle">Block A</text>
+  <path class="cancel" d="M926 380L1110 424"/>
+  <text class="caption alert" x="1021" y="392" text-anchor="middle">Cancel A</text>
+  <path class="hold" d="M918 380H912V476H918"/>
+  <g class="caption accent" text-anchor="end"><text x="904" y="426">Still</text><text x="904" y="444">in flight</text></g>
+
+  <path class="req" d="M64 708H104"/><text x="116" y="716" font-size="22">Request</text>
+  <path class="blk" d="M212 708H252"/><text x="264" y="716" font-size="22">Block</text>
+  <path class="cancel" d="M346 708H386"/><text x="398" y="716" font-size="22">Cancel</text>
+  <path class="rej" d="M486 708H526"/><text x="538" y="716" font-size="22">Reject</text>
+  <use href="#x" x="634" y="708"/><text x="654" y="716" font-size="22">Dropped</text>
+  <path class="hold" d="M766 696H760V720H766"/><text x="778" y="716" font-size="22">Counted in flight</text>
+</svg>

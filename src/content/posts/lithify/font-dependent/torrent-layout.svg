@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="846" viewBox="0 0 1240 846" role="img" aria-labelledby="title desc">
+  <title id="title">Contents of a Torrent File</title>
+  <desc id="desc">BitTorrent v1: multiple files are concatenated into one logical file and split into approximately 2,000 pieces, with a shorter last piece. Each piece has a SHA-1 hash stored in the info dictionary alongside file metadata and piece length. SHA-1 of the original bencoded info dictionary is the Info Hash. An expanded piece contains 16 KiB blocks, the data transfer units; the final block may be shorter.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1 6 4 1 7" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+    </marker>
+    <clipPath id="stream"><rect x="64" y="430" width="688" height="74" rx="10"/></clipPath>
+    <clipPath id="expanded"><rect x="168" y="666" width="624" height="74" rx="10"/></clipPath>
+  </defs>
+  <rect width="1240" height="846" rx="16" fill="#fff"/>
+  <g font-family="'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="22" fill="#334155">
+    <text x="64" y="74" font-size="46" fill="#0f172a">Contents of a Torrent File</text>
+    <text x="1176" y="71" text-anchor="end" fill="#64748b">BitTorrent v1</text>
+
+    <text x="64" y="125" font-size="27" fill="#475569">A torrent contains multiple files</text>
+    <rect x="64" y="144" width="176" height="58" rx="8" fill="#b9d8fa"/>
+    <rect x="254" y="144" width="312" height="58" rx="8" fill="#a7d96c"/>
+    <rect x="580" y="144" width="200" height="58" rx="8" fill="#f9d399"/>
+    <g text-anchor="middle" font-size="25">
+      <text x="152" y="181">File A</text>
+      <text x="410" y="181">File B</text>
+      <text x="680" y="181">File C</text>
+    </g>
+    <text x="64" y="237" font-size="24" fill="#475569">Concatenated into one logical file · Split into ~2,000 pieces, each hashed</text>
+
+    <g transform="translate(0 24)">
+    <!-- A shared frame groups the info dictionary with its corresponding pieces. -->
+    <rect x="32" y="222" width="792" height="298" rx="16" fill="#fbfcfe" stroke="#94a3b8" stroke-width="1.8"/>
+    <!-- The info dictionary contains metadata as well as the piece hash sequence. -->
+    <rect x="48" y="238" width="760" height="114" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="64" y="273" font-size="26" fill="#0f172a">info dict</text>
+    <text x="166" y="273" fill="#64748b">Files list · Piece length · Piece hashes</text>
+    <rect x="64" y="298" width="728" height="38" rx="7" fill="#fff" stroke="#cbd5e1"/>
+    <path d="M168 298V336M272 298V336M376 298V336M480 298V336M584 298V336M688 298V336" fill="none" stroke="#cbd5e1"/>
+    <rect x="168" y="298" width="104" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <text x="116" y="324">Hash 0</text>
+      <text x="220" y="324">Hash 1</text>
+      <text x="324" y="324">Hash 2</text>
+      <text x="428" y="324">Hash 3</text>
+      <text x="532" y="324">Hash 4</text>
+      <text x="636" y="324">Hash 5</text>
+      <text x="740" y="324">Hash 6</text>
+    </g>
+    <path d="M840 295H998" fill="none" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+    <text x="911" y="279" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="16" fill="#64748b">bencode then sha1</text>
+    <rect x="1016" y="266" width="160" height="58" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+    <text x="1096" y="303" text-anchor="middle" font-size="27" fill="#3730a3">Info Hash</text>
+
+    <!-- Uniform hash widths; every connector is vertical. -->
+    <g fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M116 422V360"/>
+      <path d="M220 422V360"/>
+      <path d="M324 422V360"/>
+      <path d="M428 422V360"/>
+      <path d="M532 422V360"/>
+      <path d="M636 422V360"/>
+      <path d="M740 422V360"/>
+    </g>
+    <rect x="358" y="377" width="140" height="28" rx="7" fill="#fbfcfe"/>
+    <text x="428" y="397" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="16" fill="#64748b">SHA-1 per piece</text>
+
+    <!-- File colors remain continuous underneath the independent piece divisions. -->
+    <g clip-path="url(#stream)">
+      <rect x="64" y="430" width="176" height="74" fill="#b9d8fa"/>
+      <rect x="240" y="430" width="312" height="74" fill="#a7d96c"/>
+      <rect x="552" y="430" width="200" height="74" fill="#f9d399"/>
+      <path d="M168 430V504M272 430V504M376 430V504M480 430V504M584 430V504M688 430V504" fill="none" stroke="#64748b"/>
+    </g>
+    <rect x="64" y="430" width="688" height="74" rx="10" fill="none" stroke="#334155" stroke-width="2"/>
+    <rect x="168" y="430" width="104" height="74" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+    <g text-anchor="middle">
+      <text x="116" y="475">Piece 0</text>
+      <text x="220" y="475">Piece 1</text>
+      <text x="324" y="475">Piece 2</text>
+      <text x="428" y="475">Piece 3</text>
+      <text x="532" y="475">Piece 4</text>
+      <text x="636" y="475">Piece 5</text>
+      <text x="720" y="475" font-size="20">Piece 6</text>
+    </g>
+    <path d="M720 554V512" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Expand Piece 1 by six times, preserving its internal file boundary. -->
+    <path d="M168 512H272L792 658H168Z" fill="#f1f5f9" fill-opacity="0.75"/>
+    <path d="M168 512V658M272 512 792 658" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <rect x="429" y="625" width="102" height="33" rx="16.5" fill="#fff"/>
+    <text x="480" y="651" text-anchor="middle" font-size="27" fill="#0f172a">Piece 1</text>
+    <g clip-path="url(#expanded)">
+      <rect x="168" y="666" width="432" height="74" fill="#b9d8fa"/>
+      <rect x="600" y="666" width="192" height="74" fill="#a7d96c"/>
+      <path d="M246 666V740M324 666V740M402 666V740M480 666V740M558 666V740M636 666V740M714 666V740" fill="none" stroke="#64748b"/>
+    </g>
+    <rect x="168" y="666" width="624" height="74" rx="10" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+    <g text-anchor="middle">
+      <text x="207" y="711">Block</text>
+      <text x="285" y="711">Block</text>
+      <text x="363" y="711">Block</text>
+      <text x="441" y="711">Block</text>
+      <text x="519" y="711">Block</text>
+      <text x="597" y="711">Block</text>
+      <text x="675" y="711">Block</text>
+      <text x="753" y="711">Block</text>
+    </g>
+    <text x="480" y="790" text-anchor="middle" font-size="27" fill="#475569">16 KiB blocks · Transfer units</text>
+    </g>
+  </g>
+</svg>

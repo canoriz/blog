@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="746" viewBox="0 0 1240 746" role="img" aria-labelledby="title desc">
+  <title id="title">Incremental SHA-1 and Cache Eviction</title>
+  <desc id="desc">Time runs downward. Sub-pieces complete in the order 4, 1, 2, 3. Part 4 waits in cache while SHA-1 advances through Parts 1 and 2. Part 1 is hashed, starts flushing, becomes evictable after writeback, and is then evicted to free a cache slot. Part 2 stays evictable in cache. The hash offset stays the same through flush and eviction. When Part 3 completes, SHA-1 continues through Parts 3 and 4. A check mark shows that a sub-piece has been hashed, regardless of its cache state.</desc>
+  <style>
+    text {
+      font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif;
+      font-weight: 700;
+      fill: #334155;
+    }
+    .caption {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      fill: #475569;
+    }
+    .title { fill: #0f172a; }
+    .incomplete { fill: url(#incomplete-fill); stroke: #c9a35c; stroke-dasharray: 5 4; }
+    .dirty { fill: #fff0cb; stroke: #c9a35c; }
+    .flushing { fill: #eae1f8; stroke: #ad92cf; }
+    .clear { fill: #edf8d6; stroke: #8bad56; }
+    .evicted { fill: url(#evicted-pattern); stroke: #94a3b8; }
+  </style>
+  <defs>
+    <marker id="tip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <linearGradient id="incomplete-fill" x1="0%" x2="100%" y1="0%" y2="0%">
+      <stop offset="50%" stop-color="#fff0cb"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <pattern id="evicted-pattern" width="7" height="7" patternUnits="userSpaceOnUse">
+      <rect width="7" height="7" fill="#e8edf3"/>
+      <path d="M-1 1 1-1M0 7 7 0M6 8 8 6" stroke="#c1cbd7" stroke-width="1"/>
+    </pattern>
+    <rect id="piece-outline" x="333" y="-6" width="480" height="60" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect id="part" width="108" height="48" rx="7" stroke-width="1.5"/>
+    <rect id="hasher-state" x="859" width="286" height="48" rx="9" fill="#eef2ff" stroke="#a4a9de" stroke-width="1.5"/>
+    <rect id="key" width="22" height="16" rx="3" stroke-width="1.5"/>
+    <path id="hashed-mark" d="m0 4 3 3 6-7" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="part-labels" text-anchor="middle" font-size="22">
+      <text x="395" y="32">Part 1</text>
+      <text x="514" y="32">Part 2</text>
+      <text x="633" y="32">Part 3</text>
+      <text x="752" y="32">Part 4</text>
+    </g>
+  </defs>
+
+  <rect width="1240" height="746" rx="16" fill="#fff"/>
+  <text class="title" x="64" y="74" font-size="46">Incremental SHA-1 and Cache Eviction</text>
+  <text x="89" y="118" font-size="24">Timeline</text>
+  <text x="573" y="118" text-anchor="middle" font-size="24">1 piece · 4 sub-pieces</text>
+  <text x="1002" y="118" text-anchor="middle" font-size="24">Hasher Offset</text>
+
+  <rect x="64" y="132" width="1112" height="539" rx="16" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M111 211H829M111 287H829M111 363H829M111 439H829M111 515H829M111 591H829" fill="none" stroke="#e2e8f0"/>
+  <path d="M89 153V651" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" marker-end="url(#tip)"/>
+  <g fill="#fff" stroke="#64748b" stroke-width="1.8">
+    <circle cx="89" cy="173" r="4"/>
+    <circle cx="89" cy="249" r="4"/>
+    <circle cx="89" cy="325" r="4"/>
+    <circle cx="89" cy="401" r="4"/>
+    <circle cx="89" cy="477" r="4"/>
+    <circle cx="89" cy="553" r="4"/>
+    <circle cx="89" cy="629" r="4"/>
+  </g>
+  <g font-size="26">
+    <text x="111" y="169">Part 4 completes</text>
+    <text x="111" y="245">Part 1 completes</text>
+    <text x="111" y="321">Flush Part 1</text>
+    <text x="111" y="397">Part 2 completes</text>
+    <text x="111" y="473">Parts 1,2 flushed</text>
+    <text x="111" y="549">Evict Part 1</text>
+    <text x="111" y="625">Parts 3,4 flushed</text>
+  </g>
+  <text class="caption" x="111" y="191">Keep it in cache</text>
+  <text class="caption" x="111" y="267">Hash Part 1</text>
+  <text class="caption" x="111" y="343">Starts after hashing</text>
+  <text class="caption" x="111" y="419">Hash Part 2 → Flush</text>
+  <text class="caption" x="111" y="495">Parts 1,2 become evictable</text>
+  <text class="caption" x="111" y="571">Free a cache slot</text>
+  <text class="caption" x="111" y="647">Hash and flush Parts 3,4</text>
+
+  <g transform="translate(0 149)">
+    <use href="#piece-outline"/>
+    <use href="#part" x="341" class="incomplete"/>
+    <use href="#part" x="460" class="incomplete"/>
+    <use href="#part" x="579" class="incomplete"/>
+    <use href="#part" x="698" class="dirty"/>
+    <use href="#part-labels"/>
+  </g>
+  <g transform="translate(0 225)">
+    <use href="#piece-outline"/>
+    <use href="#part" x="341" class="dirty"/>
+    <use href="#part" x="460" class="incomplete"/>
+    <use href="#part" x="579" class="incomplete"/>
+    <use href="#part" x="698" class="dirty"/>
+    <use href="#part-labels"/>
+    <use href="#hashed-mark" x="430" y="10"/>
+  </g>
+  <g transform="translate(0 301)">
+    <use href="#piece-outline"/>
+    <use href="#part" x="341" class="flushing"/>
+    <use href="#part" x="460" class="incomplete"/>
+    <use href="#part" x="579" class="incomplete"/>
+    <use href="#part" x="698" class="dirty"/>
+    <use href="#part-labels"/>
+    <use href="#hashed-mark" x="430" y="10"/>
+  </g>
+  <g transform="translate(0 377)">
+    <use href="#piece-outline"/>
+    <use href="#part" x="341" class="flushing"/>
+    <use href="#part" x="460" class="flushing"/>
+    <use href="#part" x="579" class="incomplete"/>
+    <use href="#part" x="698" class="dirty"/>
+    <use href="#part-labels"/>
+    <use href="#hashed-mark" x="430" y="10"/>
+    <use href="#hashed-mark" x="549" y="10"/>
+  </g>
+  <g transform="translate(0 453)">
+    <use href="#piece-outline"/>
+    <use href="#part" x="341" class="clear"/>
+    <use href="#part" x="460" class="clear"/>
+    <use href="#part" x="579" class="incomplete"/>
+    <use href="#part" x="698" class="dirty"/>
+    <use href="#part-labels"/>
+    <use href="#hashed-mark" x="430" y="10"/>
+    <use href="#hashed-mark" x="549" y="10"/>
+  </g>
+  <g transform="translate(0 529)">
+    <use href="#piece-outline"/>
+    <use href="#part" x="341" class="evicted"/>
+    <use href="#part" x="460" class="clear"/>
+    <use href="#part" x="579" class="incomplete"/>
+    <use href="#part" x="698" class="dirty"/>
+    <use href="#part-labels"/>
+    <use href="#hashed-mark" x="430" y="10"/>
+    <use href="#hashed-mark" x="549" y="10"/>
+  </g>
+  <g transform="translate(0 605)">
+    <use href="#piece-outline"/>
+    <use href="#part" x="341" class="evicted"/>
+    <use href="#part" x="460" class="clear"/>
+    <use href="#part" x="579" class="flushing"/>
+    <use href="#part" x="698" class="flushing"/>
+    <use href="#part-labels"/>
+    <use href="#hashed-mark" x="430" y="10"/>
+    <use href="#hashed-mark" x="549" y="10"/>
+    <use href="#hashed-mark" x="668" y="10"/>
+    <use href="#hashed-mark" x="787" y="10"/>
+  </g>
+
+  <g fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" marker-end="url(#tip)">
+    <path d="M1002 204v14"/>
+    <path d="M1002 280v14"/>
+    <path d="M1002 356v14"/>
+    <path d="M1002 432v14"/>
+    <path d="M1002 508v14"/>
+    <path d="M1002 584v14"/>
+  </g>
+  <use href="#hasher-state" y="149"/>
+  <use href="#hasher-state" y="225"/>
+  <use href="#hasher-state" y="301"/>
+  <use href="#hasher-state" y="377"/>
+  <use href="#hasher-state" y="453"/>
+  <use href="#hasher-state" y="529"/>
+  <use href="#hasher-state" y="605"/>
+  <g text-anchor="middle" font-size="24">
+    <text x="1002" y="181">0</text>
+    <text x="1002" y="257">Part 1</text>
+    <text x="1002" y="333">Part 1</text>
+    <text x="1002" y="409">Part 2</text>
+    <text x="1002" y="485">Part 2</text>
+    <text x="1002" y="561">Part 2</text>
+    <text x="1002" y="637">Part 4 · Done</text>
+  </g>
+
+  <use href="#key" x="147" y="693" class="incomplete"/>
+  <text class="caption" x="179" y="706">Incomplete</text>
+  <use href="#key" x="335" y="693" class="dirty"/>
+  <text class="caption" x="367" y="706">Dirty</text>
+  <use href="#hashed-mark" x="476" y="697"/>
+  <text class="caption" x="497" y="706">Hashed</text>
+  <use href="#key" x="627" y="693" class="flushing"/>
+  <text class="caption" x="659" y="706">Flushing</text>
+  <use href="#key" x="795" y="693" class="clear"/>
+  <text class="caption" x="827" y="706">Clear/Evictable</text>
+  <use href="#key" x="1011" y="693" class="evicted"/>
+  <text class="caption" x="1043" y="706">Evicted</text>
+</svg>

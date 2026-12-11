@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="784" viewBox="0 0 1240 784" role="img" aria-labelledby="title desc">
+  <title id="title">DHT · Skip Buckets by Lower Bound</title>
+  <desc id="desc">A 4-bit example with our ID 1011 (11) and target 1100 (12), keeping the 3 closest nodes. Circles are nodes placed at their distance to the target, labeled with their node ID in decimal. In the legend, letters A and B stand for any node ID. Each bucket covers a fixed range of distances to the target, known from its prefix: bucket 1 covers 0 to 3, bucket 2 covers 4 to 5, bucket 3 covers 6, bucket 0 covers 8 to 15, and 7 is our own ID. Buckets are scanned from the target's bucket deeper, then back toward bucket 0. Bucket 1 holds nodes 13 and 14 at distances 1 and 2, so the scan continues. Bucket 2 adds node 8 at distance 4, and now the 3rd closest is at distance 4. Buckets 3 and 0 have lower bounds 6 and 8, at or beyond 4, so they are skipped without visiting their nodes. Only 3 of 10 nodes are visited.</desc>
+  <style>
+    text { font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif; font-weight: 700; fill: #334155; }
+    .caption, .caption text { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 16px; fill: #64748b; }
+    .ink { fill: #0f172a; } .sub { fill: #475569; } .muted, .muted text { fill: #64748b; } .accent { fill: #3730a3; } .faint { fill: #94a3b8; }
+    .bit { font-size: 20px; text-anchor: middle; }
+    .nid { font-size: 18px; text-anchor: middle; }
+    .group { fill: #fbfcfe; stroke: #cbd5e1; stroke-width: 1.5; }
+    .rest { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+    .ours { fill: #eef2ff; stroke: #6366f1; stroke-width: 1.5; }
+    .slot { fill: #eef5fd; stroke: #4e6f96; stroke-width: 2; }
+    .slot-empty { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 3 2; }
+    .range { fill: #b9d8fa; stroke: #648db2; stroke-width: 1.5; }
+    .range-skip { fill: url(#hatch); stroke: #94a3b8; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e8edf3"/><path d="M0 0V8" stroke="#c1cbd7" stroke-width="3"/></pattern>
+  </defs>
+
+  <rect width="1240" height="784" rx="16" fill="#fff"/>
+  <text class="ink" x="64" y="70" font-size="46">DHT · Skip Buckets by Lower Bound</text>
+  <text class="sub" x="64" y="112" font-size="27">A bucket's distance range is known from its prefix</text>
+
+  <!-- 4-bit example. Rows in scan order. -->
+  <rect class="group" x="64" y="150" width="1112" height="460" rx="16"/>
+  <text class="ink" x="92" y="192" font-size="30">4-bit example · keep 3 closest</text>
+  <text class="caption" x="92" y="218">Our ID 1011 = 11 · target 1100 = 12 · rows in scan order · number in circle = node ID</text>
+  <text class="muted" x="92" y="277" font-size="22">Distance</text>
+  <rect class="rest" x="242" y="252" width="42" height="34" rx="6"/><rect class="rest" x="288" y="252" width="42" height="34" rx="6"/><rect class="rest" x="334" y="252" width="42" height="34" rx="6"/><rect class="rest" x="380" y="252" width="42" height="34" rx="6"/><rect class="rest" x="426" y="252" width="42" height="34" rx="6"/><rect class="rest" x="472" y="252" width="42" height="34" rx="6"/><rect class="rest" x="518" y="252" width="42" height="34" rx="6"/><rect class="ours" x="564" y="252" width="42" height="34" rx="6"/><rect class="rest" x="610" y="252" width="42" height="34" rx="6"/><rect class="rest" x="656" y="252" width="42" height="34" rx="6"/><rect class="rest" x="702" y="252" width="42" height="34" rx="6"/><rect class="rest" x="748" y="252" width="42" height="34" rx="6"/><rect class="rest" x="794" y="252" width="42" height="34" rx="6"/><rect class="rest" x="840" y="252" width="42" height="34" rx="6"/><rect class="rest" x="886" y="252" width="42" height="34" rx="6"/><rect class="rest" x="932" y="252" width="42" height="34" rx="6"/>
+  <text class="bit" y="277"><tspan x="263">0</tspan><tspan x="309">1</tspan><tspan x="355">2</tspan><tspan x="401">3</tspan><tspan x="447">4</tspan><tspan x="493">5</tspan><tspan x="539">6</tspan><tspan x="585">7</tspan><tspan x="631">8</tspan><tspan x="677">9</tspan><tspan x="723">10</tspan><tspan x="769">11</tspan><tspan x="815">12</tspan><tspan x="861">13</tspan><tspan x="907">14</tspan><tspan x="953">15</tspan></text>
+  <text class="caption accent" x="585" y="308" text-anchor="middle">Us · 11</text>
+  <text class="muted" x="1000" y="277" font-size="22">Work</text>
+  <path d="M447 296V592" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="caption accent" x="437" y="306" text-anchor="end">distance of 3rd closest node</text>
+  <text class="caption accent" x="437" y="324" text-anchor="end">is 4</text>
+  <text x="92" y="376" font-size="22">Bucket 1</text>
+  <rect class="range" x="242" y="348" width="180" height="40" rx="7"/>
+  <circle class="slot" cx="309" cy="368" r="16"/><text class="nid" x="309" y="375">13</text>
+  <circle class="slot" cx="355" cy="368" r="16"/><text class="nid" x="355" y="375">14</text>
+  <text class="accent" x="1000" y="368" font-size="22">Visit 2 nodes</text><text class="caption" x="1000" y="388">2 found · need 3</text>
+  <text x="92" y="440" font-size="22">Bucket 2</text>
+  <rect class="range" x="426" y="412" width="88" height="40" rx="7"/>
+  <circle class="slot" cx="447" cy="432" r="16"/><text class="nid" x="447" y="439">8</text>
+  <text class="accent" x="1000" y="432" font-size="22">Visit 1 node</text><text class="caption" x="1000" y="452">3 found · 3rd at dist 4</text>
+  <text x="92" y="504" font-size="22">Bucket 3</text>
+  <rect class="range-skip" x="518" y="476" width="42" height="40" rx="7"/>
+  <circle class="slot-empty" cx="539" cy="496" r="16"/><text class="nid faint" x="539" y="503">10</text>
+  <text class="muted" x="1000" y="496" font-size="22">Skip 1 node</text><text class="caption" x="1000" y="516">Lower bound 6 ≥ 4</text>
+  <text x="92" y="568" font-size="22">Bucket 0</text>
+  <rect class="range-skip" x="610" y="540" width="364" height="40" rx="7"/>
+  <circle class="slot-empty" cx="631" cy="560" r="16"/><text class="nid faint" x="631" y="567">4</text>
+  <circle class="slot-empty" cx="677" cy="560" r="16"/><text class="nid faint" x="677" y="567">5</text>
+  <circle class="slot-empty" cx="769" cy="560" r="16"/><text class="nid faint" x="769" y="567">7</text>
+  <circle class="slot-empty" cx="815" cy="560" r="16"/><text class="nid faint" x="815" y="567">0</text>
+  <circle class="slot-empty" cx="907" cy="560" r="16"/><text class="nid faint" x="907" y="567">2</text>
+  <circle class="slot-empty" cx="953" cy="560" r="16"/><text class="nid faint" x="953" y="567">3</text>
+  <text class="muted" x="1000" y="560" font-size="22">Skip 6 nodes</text><text class="caption" x="1000" y="580">Lower bound 8 ≥ 4</text>
+
+  <rect x="64" y="640" width="1112" height="60" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text class="accent" x="620" y="679" text-anchor="middle" font-size="25">Visited 3 of 10 nodes</text>
+
+  <rect class="range" x="64" y="728" width="40" height="28" rx="6"/><text x="114" y="750" font-size="22">Range: lower to upper</text>
+  <circle class="slot" cx="342" cy="742" r="16"/><text class="nid" x="342" y="749">A</text><text x="368" y="750" font-size="22">Visited node A</text>
+  <circle class="slot-empty" cx="550" cy="742" r="16"/><text class="nid faint" x="550" y="749">B</text><text x="576" y="750" font-size="22">Not visited node B</text>
+  <rect class="range-skip" x="774" y="728" width="40" height="28" rx="6"/><text x="824" y="750" font-size="22">Skipped bucket</text>
+</svg>

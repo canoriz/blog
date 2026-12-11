@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="title desc">
+  <title id="title">BW Control · Phases Over Time</title>
+  <desc id="desc">One peer over time, with a tinted band for each phase. Blue, left axis: requests in flight, with dashed levels at 1.25, 1 and 0.75 times the BDP. Orange, right axis: RTT. A dashed level also marks 4 requests, and the left axis breaks between 4 and 0.75 times the BDP. A bracket under the time axis marks about 10 seconds of ProbeBW. Startup doubles the requests until bandwidth stops growing, and RTT rises once a queue forms. The first SlowDown drains to half the target, and RTT falls back close to min RTT. ProbeBW runs in periods of 8 cycles, one RTT each, numbered in the background: 1.25 times, 0.75 times, then six at 1 times. These short steps barely change RTT. Because we usually keep more requests in flight than the peer can handle, RTT creeps up through ProbeBW. About 10 seconds after min RTT was last measured, it is stale, and SlowDown stops sending, but queued requests still come back late, so RTT peaks. Only ProbeRTT, keeping just 4 requests, brings RTT back to min RTT. In the next ProbeBW RTT starts rising again right away.</desc>
+  <style>
+    text { font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif; font-weight: 700; fill: #334155; }
+    .caption, .caption text { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 16px; fill: #64748b; }
+    .ink { fill: #0f172a; } .sub { fill: #475569; } .caption.alert, .alert { fill: #c2410c; } .blue, .caption.blue { fill: #4e6f96; }
+    .group { fill: #fbfcfe; stroke: #cbd5e1; stroke-width: 1.5; }
+    .axis { fill: none; stroke: #94a3b8; stroke-width: 1.5; }
+    .inflight { fill: none; stroke: #4e6f96; stroke-width: 2.5; stroke-linejoin: round; }
+    .rtt { fill: none; stroke: #c2410c; stroke-width: 2.5; stroke-linejoin: round; }
+    .lvl { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .minr { stroke: #f0a37a; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .cyc { stroke: #c9d6e4; stroke-width: 1; stroke-dasharray: 3 3; }
+    .num { font-size: 18px; fill: #b3c4d8; text-anchor: middle; }
+    .brk { stroke: #94a3b8; stroke-width: 1.5; }
+  </style>
+
+  <rect width="1240" height="700" rx="16" fill="#fff"/>
+  <text class="ink" x="64" y="70" font-size="46">BW Control · Phases Over Time</text>
+  <text class="sub" x="64" y="112" font-size="27">Probe bandwidth up, probe RTT down</text>
+
+  <rect class="group" x="64" y="150" width="1112" height="460" rx="16"/>
+  <rect x="176" y="206" width="134" height="314" fill="#eef2ff"/>
+  <text x="243" y="194" font-size="22" text-anchor="middle">Startup</text>
+  <rect x="310" y="206" width="80" height="314" fill="#fff7ed"/>
+  <text x="350" y="194" font-size="22" text-anchor="middle">SlowDown</text>
+  <rect x="390" y="206" width="396" height="314" fill="#eef5fd"/>
+  <text x="588" y="194" font-size="22" text-anchor="middle">ProbeBW</text>
+  <rect x="786" y="206" width="104" height="314" fill="#fff7ed"/>
+  <text x="838" y="194" font-size="22" text-anchor="middle">SlowDown</text>
+  <rect x="890" y="206" width="102" height="314" fill="#e6f4ec"/>
+  <text x="941" y="194" font-size="22" text-anchor="middle">ProbeRTT</text>
+  <rect x="992" y="206" width="108" height="314" fill="#eef5fd"/>
+  <text x="1046" y="194" font-size="22" text-anchor="middle">ProbeBW</text>
+  <path class="cyc" d="M390 206V520"/>
+  <text class="num" x="408" y="498">1</text>
+  <path class="cyc" d="M426 206V520"/>
+  <text class="num" x="444" y="498">2</text>
+  <path class="cyc" d="M462 206V520"/>
+  <text class="num" x="480" y="498">3</text>
+  <path class="cyc" d="M498 206V520"/>
+  <text class="num" x="516" y="498">4</text>
+  <path class="cyc" d="M534 206V520"/>
+  <text class="num" x="552" y="498">5</text>
+  <path class="cyc" d="M570 206V520"/>
+  <text class="num" x="588" y="498">6</text>
+  <path class="cyc" d="M606 206V520"/>
+  <text class="num" x="624" y="498">7</text>
+  <path class="cyc" d="M642 206V520"/>
+  <text class="num" x="660" y="498">8</text>
+  <path class="cyc" d="M678 206V520"/>
+  <path class="cyc" d="M678 206V520"/>
+  <text class="num" x="696" y="498">1</text>
+  <path class="cyc" d="M714 206V520"/>
+  <text class="num" x="732" y="498">2</text>
+  <path class="cyc" d="M750 206V520"/>
+  <text class="num" x="768" y="498">3</text>
+  <path class="cyc" d="M786 206V520"/>
+  <path class="cyc" d="M992 206V520"/>
+  <text class="num" x="1010" y="498">1</text>
+  <path class="cyc" d="M1028 206V520"/>
+  <text class="num" x="1046" y="498">2</text>
+  <path class="cyc" d="M1064 206V520"/>
+  <text class="num" x="1082" y="498">3</text>
+  <path class="cyc" d="M1100 206V520"/>
+  <path class="lvl" d="M176 382.5H1100"/><text class="caption blue" x="168" y="388" text-anchor="end">1.25×</text>
+  <path class="lvl" d="M176 410.0H1100"/><text class="caption blue" x="168" y="415" text-anchor="end">1× BDP</text>
+  <path class="lvl" d="M176 437.5H1100"/><text class="caption blue" x="168" y="442" text-anchor="end">0.75×</text>
+  <path class="minr" d="M176 470H1100"/><text class="caption alert" x="1108" y="475">Min RTT</text>
+  <path class="lvl" d="M176 511.2H890"/><text class="caption blue" x="168" y="516" text-anchor="end">4</text>
+  <path class="axis" d="M176 520H1100"/>
+  <path class="axis" style="stroke:#4e6f96" d="M176 206V520"/><path class="axis" style="stroke:#c2410c" d="M1100 206V520"/>
+  <rect x="174" y="483" width="4" height="10" fill="#fbfcfe"/><path class="brk" style="stroke:#4e6f96" d="M169 487l14 -6M169 495l14 -6"/>
+  <path class="inflight" d="M176 509 L180 508 L185 507 L189 505 L194 503 L198 502 L203 500 L207 498 L212 495 L216 493 L221 490 L225 486 L230 483 L234 479 L239 474 L243 470 L247 464 L252 458 L256 452 L261 444 L265 436 L270 427 L274 417 L279 406 L283 394 L288 381 L292 366 L297 350 L301 331 L306 311 L310 289 L390 465 L390 410 L390 382 L426 382 L426 438 L462 438 L462 410 L498 410 L498 410 L534 410 L534 410 L570 410 L570 410 L606 410 L606 410 L642 410 L642 410 L678 410 L678 410 L678 410 L678 382 L714 382 L714 438 L750 438 L750 410 L786 410 L786 410 L786 410 L890 520 L890 511 L992 511 L992 410 L992 382 L1028 382 L1028 438 L1064 438 L1064 410 L1100 410 L1100 410"/>
+  <path class="rtt" d="M176 470 L277 470 L310 345 L390 466 L678 334 L786 302 L845 262 L890 238 L904 330 L918 470 L992 470 L1100 436"/>
+  <g class="caption">
+    <path class="axis" d="M390 526v6H426v-6"/><text x="408" y="552" text-anchor="middle">1 RTT</text>
+    <path class="axis" d="M390 562v6H786v-6"/><text x="588" y="588" text-anchor="middle">~10 s</text>
+  </g>
+  <text class="blue" transform="translate(100 363) rotate(-90)" font-size="22" text-anchor="middle">In flight</text>
+  <text class="alert" transform="translate(1150 363) rotate(-90)" font-size="22" text-anchor="middle">RTT</text>
+  <text x="1100" y="576" font-size="22" text-anchor="end">Time</text>
+
+  <path class="inflight" d="M64 646H104"/><text x="116" y="654" font-size="22">In flight · left</text>
+  <path class="rtt" d="M270 646H310"/><text x="322" y="654" font-size="22">RTT · right</text>
+</svg>

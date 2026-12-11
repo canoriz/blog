@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="484" viewBox="0 0 1240 484" role="img" aria-labelledby="title desc">
+  <title id="title">Separate Piece Pools</title>
+  <desc id="desc">Time runs downward in two snapshots of normal scheduling. Each color identifies a peer. Two fast peers share pieces A and B, and three slow peers share piece C. A and B complete while C is still waiting for its last block. Striped blocks are requested and solid blocks are received.</desc>
+  <defs>
+    <path id="stripes" d="M-1 1L1-1M0 7L7 0M6 8L8 6" fill="none" stroke-width="1"/>
+    <pattern id="pending-blue" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#eef5fd"/>
+      <use href="#stripes" stroke="#a9c9ec"/>
+    </pattern>
+    <pattern id="pending-green" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#edf8d6"/>
+      <use href="#stripes" stroke="#b0cb80"/>
+    </pattern>
+    <pattern id="pending-orange" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#f6f1fc"/>
+      <use href="#stripes" stroke="#c1aadb"/>
+    </pattern>
+    <pattern id="pending-rose" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#f0f3ff"/>
+      <use href="#stripes" stroke="#a5b4fc"/>
+    </pattern>
+    <pattern id="pending-legend" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#f1f5f9"/>
+      <use href="#stripes" stroke="#94a3b8"/>
+    </pattern>
+    <rect id="piece" width="254" height="38" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect id="block" width="36" height="28" y="5" rx="3" stroke-width="1.2"/>
+    <g id="first-two">
+      <use href="#block" x="4"/>
+      <use href="#block" x="46"/>
+    </g>
+    <g id="middle-two">
+      <use href="#block" x="88"/>
+      <use href="#block" x="130"/>
+    </g>
+    <g id="last-two">
+      <use href="#block" x="172"/>
+      <use href="#block" x="214"/>
+    </g>
+    <g id="complete" color="#327650">
+      <circle r="11" fill="#fff" stroke="currentColor" stroke-width="1.8"/>
+      <path d="m-4.5 0 3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1240" height="484" rx="16" fill="#fff"/>
+  <rect x="302" y="109" width="572" height="284" rx="16" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="895" y="109" width="281" height="284" rx="16" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M302 284H874M895 284H1176M64 417H1176" fill="none" stroke="#e2e8f0"/>
+  <path d="M77 181V377m-5-6 5 6 5-6" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="#94a3b8" stroke-width="1.8">
+    <circle cx="77" cy="240" r="4"/>
+    <circle cx="77" cy="328" r="4"/>
+  </g>
+
+  <g transform="translate(317 221)">
+    <use href="#piece"/>
+    <use href="#first-two" fill="#b9d8fa" stroke="#648db2"/>
+    <use href="#middle-two" fill="url(#pending-blue)" stroke="#648db2" stroke-dasharray="4 2.5"/>
+    <use href="#last-two" fill="url(#pending-green)" stroke="#8bad56" stroke-dasharray="4 2.5"/>
+  </g>
+  <g transform="translate(605 221)">
+    <use href="#piece"/>
+    <g fill="#a7d96c" stroke="#6e9d39">
+      <use href="#first-two"/>
+      <use href="#middle-two"/>
+    </g>
+    <use href="#last-two" fill="url(#pending-blue)" stroke="#648db2" stroke-dasharray="4 2.5"/>
+  </g>
+  <g transform="translate(908 221)">
+    <use href="#piece"/>
+    <use href="#first-two" fill="#f9d399" stroke="#c89d60"/>
+    <use href="#middle-two" fill="url(#pending-orange)" stroke="#8b75b5" stroke-dasharray="4 2.5"/>
+    <use href="#last-two" fill="url(#pending-rose)" stroke="#6366f1" stroke-dasharray="4 2.5"/>
+  </g>
+
+  <g transform="translate(317 309)">
+    <use href="#piece"/>
+    <g fill="#b9d8fa" stroke="#648db2">
+      <use href="#first-two"/>
+      <use href="#middle-two"/>
+    </g>
+    <use href="#last-two" fill="#a7d96c" stroke="#6e9d39"/>
+    <use href="#complete" x="127" y="61"/>
+  </g>
+  <g transform="translate(605 309)">
+    <use href="#piece"/>
+    <g fill="#a7d96c" stroke="#6e9d39">
+      <use href="#first-two"/>
+      <use href="#middle-two"/>
+    </g>
+    <use href="#last-two" fill="#b9d8fa" stroke="#648db2"/>
+    <use href="#complete" x="127" y="61"/>
+  </g>
+  <g transform="translate(908 309)">
+    <use href="#piece"/>
+    <use href="#first-two" fill="#f9d399" stroke="#c89d60"/>
+    <use href="#middle-two" fill="#ddd0f3" stroke="#8b75b5"/>
+    <use href="#block" x="172" fill="#c7d2fe" stroke="#6366f1"/>
+    <use href="#block" x="214" fill="url(#pending-rose)" stroke="#6366f1" stroke-dasharray="4 2.5"/>
+  </g>
+
+  <g font-family="'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif" font-weight="700" fill="#334155">
+    <text x="64" y="74" font-size="46" fill="#0f172a">Separate Piece Pools</text>
+    <text x="77" y="165" text-anchor="middle" font-size="22" fill="#64748b">Time</text>
+    <g font-size="26" fill="#0f172a">
+      <text x="116" y="248">Blocks in flight</text>
+      <text x="116" y="336">A and B done</text>
+    </g>
+    <g font-size="32" fill="#0f172a" text-anchor="middle">
+      <text x="588" y="147">Fast pool</text>
+      <text x="1035" y="147">Slow pool</text>
+    </g>
+    <g font-size="22" text-anchor="middle">
+      <text x="444" y="205">Piece A</text>
+      <text x="732" y="205">Piece B</text>
+      <text x="1035" y="205">Piece C</text>
+    </g>
+  </g>
+  <g font-family="'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#475569">
+    <g text-anchor="middle">
+      <text x="588" y="170">Fast peers only</text>
+      <text x="1035" y="170">Slow peers only</text>
+      <text x="1035" y="375">In progress</text>
+    </g>
+    <text x="64" y="452">One color per peer</text>
+    <rect x="237" y="438" width="20" height="16" rx="3" fill="url(#pending-legend)" stroke="#94a3b8" stroke-dasharray="3 2"/>
+    <text x="266" y="452">Requested</text>
+    <rect x="367" y="438" width="20" height="16" rx="3" fill="#94a3b8" stroke="#64748b"/>
+    <text x="396" y="452">Received</text>
+  </g>
+</svg>

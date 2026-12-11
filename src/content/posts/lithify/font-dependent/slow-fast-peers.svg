@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="751" viewBox="0 0 1240 751" role="img" aria-labelledby="title desc">
+  <title id="title">One Slow Peer, Two Unfinished Pieces</title>
+  <desc id="desc">Time runs downward. The blue fast peer requests the first run in Piece A, then the slow peer requests the next block. After some blue blocks arrive, the green fast peer requests the second half of A and the first run in B. The same slow peer then requests the next block of B, and the blue peer requests B’s remaining run. All fast blocks arrive. One pending request to the slow peer keeps each piece incomplete. Light colors with diagonal stripes show pending requests, deeper solid colors show received blocks, and gray shows blocks not requested.</desc>
+  <defs>
+    <marker id="time-tip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <path id="pending-stripes" d="M-1 1L1-1M0 7L7 0M6 8L8 6" fill="none" stroke-width="1"/>
+    <pattern id="pending-blue" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#eef5fd"/>
+      <use href="#pending-stripes" stroke="#a9c9ec" stroke-opacity=".72"/>
+    </pattern>
+    <pattern id="pending-green" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#edf8d6"/>
+      <use href="#pending-stripes" stroke="#b0cb80" stroke-opacity=".72"/>
+    </pattern>
+    <pattern id="pending-yellow" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#fef6e7"/>
+      <use href="#pending-stripes" stroke="#ecc489" stroke-opacity=".72"/>
+    </pattern>
+    <pattern id="pending-legend" patternUnits="userSpaceOnUse" width="7" height="7">
+      <rect width="7" height="7" fill="#f1f5f9"/>
+      <use href="#pending-stripes" stroke="#94a3b8"/>
+    </pattern>
+  </defs>
+  <rect width="1240" height="751" rx="16" fill="#fff"/>
+  <g font-family="'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="24" fill="#334155">
+    <text x="64" y="74" font-size="46" fill="#0f172a">One Slow Peer, Two Unfinished Pieces</text>
+    <text x="64" y="117" font-size="27" fill="#475569">One picker · Three peers · Two pieces</text>
+    <g text-anchor="middle" font-size="30" fill="#0f172a">
+      <text x="628" y="170">Piece A</text>
+      <text x="1004" y="170">Piece B</text>
+    </g>
+    <text x="77" y="170" text-anchor="middle" font-size="22" fill="#64748b">Time</text>
+    <path d="M77 186V664" fill="none" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#time-tip)"/>
+    <circle cx="77" cy="222" r="4" fill="#fff" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="116" y="218" font-size="27" fill="#0f172a" xml:space="preserve">Fast peer <tspan dy="-2" font-family="Arial, sans-serif" font-size="31" fill="#b9d8fa" stroke="#648db2" stroke-width="1">●</tspan><tspan dy="2"> starts Piece A</tspan></text>
+    <text x="116" y="241" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="15" fill="#475569">Requests the first run</text>
+    <rect x="456" y="201" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="463.6" y="205.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="505.6" y="205.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="547.6" y="205.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="589.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="631.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="673.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="715.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="757.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="832" y="201" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="839.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="881.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="923.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="965.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1007.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1049.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1091.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1133.6" y="205.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <circle cx="77" cy="300" r="4" fill="#fff" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="116" y="296" font-size="27" fill="#0f172a" xml:space="preserve">Slow peer <tspan dy="-2" font-family="Arial, sans-serif" font-size="31" fill="#f9d399" stroke="#c89d60" stroke-width="1">●</tspan><tspan dy="2"> picks from A</tspan></text>
+    <text x="116" y="319" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="15" fill="#475569">Requests the next block</text>
+    <rect x="456" y="279" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="463.6" y="283.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="505.6" y="283.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="547.6" y="283.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="589.6" y="283.6" width="34.8" height="32.8" rx="3" fill="url(#pending-yellow)" stroke="#c89d60" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="631.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="673.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="715.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="757.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="832" y="279" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="839.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="881.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="923.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="965.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1007.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1049.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1091.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1133.6" y="283.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <circle cx="77" cy="378" r="4" fill="#fff" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="116" y="374" font-size="27" fill="#0f172a" xml:space="preserve">Fast peer <tspan dy="-2" font-family="Arial, sans-serif" font-size="31" fill="#a7d96c" stroke="#6e9d39" stroke-width="1">●</tspan><tspan dy="2"> opens Piece B</tspan></text>
+    <text x="116" y="397" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="15" fill="#475569">Picks A’s second half and B’s opening run</text>
+    <rect x="456" y="357" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="463.6" y="361.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="505.6" y="361.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="547.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="589.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-yellow)" stroke="#c89d60" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="631.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="673.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="715.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="757.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="832" y="357" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="839.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="881.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="923.6" y="361.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="965.6" y="361.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1007.6" y="361.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1049.6" y="361.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1091.6" y="361.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1133.6" y="361.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <circle cx="77" cy="456" r="4" fill="#fff" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="116" y="452" font-size="27" fill="#0f172a" xml:space="preserve">Slow peer <tspan dy="-2" font-family="Arial, sans-serif" font-size="31" fill="#f9d399" stroke="#c89d60" stroke-width="1">●</tspan><tspan dy="2"> picks from B</tspan></text>
+    <text x="116" y="475" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="15" fill="#475569">Its request in A is still pending</text>
+    <rect x="456" y="435" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="463.6" y="439.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="505.6" y="439.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="547.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="589.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-yellow)" stroke="#c89d60" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="631.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="673.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="715.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="757.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="832" y="435" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="839.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="881.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="923.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="965.6" y="439.6" width="34.8" height="32.8" rx="3" fill="url(#pending-yellow)" stroke="#c89d60" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="1007.6" y="439.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1049.6" y="439.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1091.6" y="439.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <rect x="1133.6" y="439.6" width="34.8" height="32.8" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+    <circle cx="77" cy="534" r="4" fill="#fff" stroke="#94a3b8" stroke-width="1.8"/>
+    <text x="116" y="530" font-size="27" fill="#0f172a" xml:space="preserve">Fast peer <tspan dy="-2" font-family="Arial, sans-serif" font-size="31" fill="#b9d8fa" stroke="#648db2" stroke-width="1">●</tspan><tspan dy="2"> picks the rest of B</tspan></text>
+    <text x="116" y="553" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="15" fill="#475569">Some blocks from B have arrived</text>
+    <rect x="456" y="513" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="463.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="505.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="547.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="589.6" y="517.6" width="34.8" height="32.8" rx="3" fill="url(#pending-yellow)" stroke="#c89d60" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="631.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="673.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="715.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="757.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="832" y="513" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="839.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="881.6" y="517.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="923.6" y="517.6" width="34.8" height="32.8" rx="3" fill="url(#pending-green)" stroke="#8bad56" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="965.6" y="517.6" width="34.8" height="32.8" rx="3" fill="url(#pending-yellow)" stroke="#c89d60" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="1007.6" y="517.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="1049.6" y="517.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="1091.6" y="517.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="1133.6" y="517.6" width="34.8" height="32.8" rx="3" fill="url(#pending-blue)" stroke="#648db2" stroke-width="1.2" stroke-dasharray="4 2.5"/>
+    <rect x="99" y="580" width="1085" height="68" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+    <g transform="translate(77 612)">
+      <path d="M0 -12 12 9H-12Z" fill="#fff7ed" stroke="#c2410c" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M0 -5V1" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cy="5" r="1.1" fill="#c2410c"/>
+    </g>
+    <text x="116" y="608" font-size="27" fill="#0f172a">Both pieces wait</text>
+    <text x="116" y="631" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="15" fill="#475569">One slow peer keeps both pieces from finishing.</text>
+    <rect x="456" y="591" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="463.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="505.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="547.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="589.9" y="595.9" width="34.2" height="32.2" rx="3" fill="url(#pending-yellow)" stroke="#c89d60" stroke-width="1.8" stroke-dasharray="4 2.5"/>
+    <rect x="631.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="673.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="715.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="757.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="832" y="591" width="344" height="42" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="839.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="881.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="923.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#a7d96c" stroke="#6e9d39" stroke-width="1.2"/>
+    <rect x="965.9" y="595.9" width="34.2" height="32.2" rx="3" fill="url(#pending-yellow)" stroke="#c89d60" stroke-width="1.8" stroke-dasharray="4 2.5"/>
+    <rect x="1007.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="1049.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="1091.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <rect x="1133.6" y="595.6" width="34.8" height="32.8" rx="3" fill="#b9d8fa" stroke="#648db2" stroke-width="1.2"/>
+    <path d="M64 684H1176" stroke="#e2e8f0"/>
+    <g font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="16" fill="#475569">
+      <text x="64" y="719">One color per peer</text>
+      <rect x="237" y="705" width="20" height="16" rx="3" fill="url(#pending-legend)" stroke="#94a3b8" stroke-dasharray="3 2"/>
+      <text x="266" y="719">Requested</text>
+      <rect x="367" y="705" width="20" height="16" rx="3" fill="#94a3b8" stroke="#64748b"/>
+      <text x="396" y="719">Received</text>
+      <rect x="487" y="705" width="20" height="16" rx="3" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="516" y="719">Not requested</text>
+    </g>
+  </g>
+</svg>

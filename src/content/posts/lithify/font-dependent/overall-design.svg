@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="940" viewBox="0 0 1560 940" role="img" aria-labelledby="title desc">
+  <title id="title">Independent Subsystems</title>
+  <desc id="desc">Transmit Manager is centered above four independently running subsystems: Announce Manager, Conn Manager, DHT System and Cache Manager. Bidirectional arrows represent messages. Blue gears represent scheduling. Two vertical queues exchange overlapping colored messages between a remote cloud and a local computer, with upward sending and downward receiving. Cache Manager shares buffers across torrents within a session and coordinates disk I/O. Tokio independently schedules all subsystems.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse">
+      <path d="M2 2 10 6 2 10" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="io-tip" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M2 1 8 5 2 9" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <linearGradient id="queue-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#fff"/>
+      <stop offset=".8" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="queue-mask" x="553" y="578" width="134" height="82" maskUnits="userSpaceOnUse">
+      <rect x="553" y="578" width="134" height="82" fill="url(#queue-fade)"/>
+    </mask>
+    <path id="gear" d="M42.00,0.00 49.61,6.27 45.89,19.86 36.15,21.38 33.98,24.69 36.45,34.23 25.45,43.04 16.68,38.55 12.98,39.94 9.37,49.11 -4.71,49.78 -9.16,40.99 -12.98,39.94 -21.29,45.24 -33.07,37.51 -31.50,27.78 -33.98,24.69 -43.82,24.09 -48.80,10.91 -41.81,3.95 -42.00,0.00 -49.61,-6.27 -45.89,-19.86 -36.15,-21.38 -33.98,-24.69 -36.45,-34.23 -25.45,-43.04 -16.68,-38.55 -12.98,-39.94 -9.37,-49.11 4.71,-49.78 9.16,-40.99 12.98,-39.94 21.29,-45.24 33.07,-37.51 31.50,-27.78 33.98,-24.69 43.82,-24.09 48.80,-10.91 41.81,-3.95Z M18 0A18 18 0 1 0-18 0A18 18 0 1 0 18 0Z" fill-rule="evenodd"/>
+  </defs>
+  <rect width="1560" height="940" rx="16" fill="#fff"/>
+  <g font-family="'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="24" fill="#334155">
+    <text x="64" y="74" font-size="46" fill="#0f172a">Independent Subsystems</text>
+    <text x="64" y="117" font-size="27" fill="#475569">Independent Tokio tasks · Message passing</text>
+
+    <!-- Central scheduler, with clear space between gears and its name. -->
+    <g transform="translate(160 -8)" stroke="#4e6f96" stroke-width="2.5" stroke-linejoin="round">
+      <use href="#gear" transform="translate(651 190) scale(.70)" fill="#dbeafe"/>
+      <use href="#gear" transform="translate(654 267) scale(.74)" fill="#83b4eb"/>
+      <use href="#gear" transform="translate(588 226) scale(.96)" fill="#b9d8fa"/>
+    </g>
+    <text x="780" y="344" text-anchor="middle" font-size="32" fill="#0f172a">Transmit Manager</text>
+    <text x="780" y="378" text-anchor="middle">Scheduling · Picking · Bandwidth</text>
+
+    <!-- Independent message links, with space around each label. -->
+    <g fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#arrow)" marker-end="url(#arrow)">
+      <path d="M600 414V451H210V550"/>
+      <path d="M720 414V478H590V550"/>
+      <path d="M840 414V478H970V550"/>
+      <path d="M960 414V451H1350V550"/>
+    </g>
+    <g fill="#fff">
+      <rect x="142" y="484" width="136" height="28" rx="7"/>
+      <rect x="474" y="484" width="232" height="28" rx="7"/>
+      <rect x="878" y="484" width="184" height="28" rx="7"/>
+      <rect x="1226" y="484" width="248" height="28" rx="7"/>
+    </g>
+    <g text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="400" font-size="16" fill="#64748b">
+      <text x="210" y="504">Get peer list</text>
+      <text x="590" y="504">Send/recv blocks/requests</text>
+      <text x="970" y="504">Get/announce peers</text>
+      <text x="1350" y="504">Borrow/return buffers · I/O</text>
+    </g>
+
+    <g transform="translate(0 40)">
+    <!-- Smaller announcement icon, centered within the left column. -->
+    <g transform="translate(200 619) scale(.66)" stroke="#334155" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-32 12-10 18-3 64H-24Z" fill="#f9d399"/>
+      <path d="M-78-22H-22L64-57V47L-22 12H-78Z" fill="#f9d399"/>
+      <path d="M-22-22V12M-88-17V7" fill="none"/>
+      <path d="M85-30Q102-6 85 20M106-45Q135-6 106 35" fill="none" stroke="#94a3b8"/>
+    </g>
+
+    <g transform="translate(-30 0)">
+    <!-- Vertical send and receive queues: cloud above, local device below. -->
+    <g fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#io-tip)">
+      <path d="M596 675H570V555H578"/>
+      <path d="M664 555H670V675H650"/>
+    </g>
+    <g mask="url(#queue-mask)">
+      <g fill="#fbfcfe" stroke="#94a3b8" stroke-width="1.5">
+        <rect x="553" y="578" width="34" height="82" rx="7"/>
+        <rect x="653" y="578" width="34" height="82" rx="7"/>
+      </g>
+      <g stroke="#64748b" stroke-width="1">
+        <rect x="558" y="633" width="24" height="20" rx="3" fill="#f9d399"/>
+        <rect x="558" y="622" width="24" height="20" rx="3" fill="#b9d8fa"/>
+        <rect x="558" y="611" width="24" height="20" rx="3" fill="#a7d96c"/>
+        <rect x="558" y="600" width="24" height="20" rx="3" fill="#f9d399"/>
+        <rect x="558" y="589" width="24" height="20" rx="3" fill="#b9d8fa"/>
+        <rect x="558" y="578" width="24" height="20" rx="3" fill="#b9d8fa"/>
+        <rect x="658" y="578" width="24" height="20" rx="3" fill="#f9d399"/>
+        <rect x="658" y="589" width="24" height="20" rx="3" fill="#a7d96c"/>
+        <rect x="658" y="600" width="24" height="20" rx="3" fill="#b9d8fa"/>
+        <rect x="658" y="611" width="24" height="20" rx="3" fill="#f9d399"/>
+        <rect x="658" y="622" width="24" height="20" rx="3" fill="#b9d8fa"/>
+        <rect x="658" y="633" width="24" height="20" rx="3" fill="#b9d8fa"/>
+      </g>
+    </g>
+    <g fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M599 574C578 574 577 548 597 546C603 525 630 525 640 544C663 542 670 574 647 574Z" fill="#eef2ff"/>
+      <rect x="596" y="668" width="54" height="36" rx="4"/>
+      <path d="M623 704V713M609 713H637" fill="none"/>
+    </g>
+
+    </g>
+
+    <!-- The right column uses the same content grid as Conn Manager. -->
+    <g transform="translate(970 619) scale(.84)" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-80 0-40-58H40L80 0 40 58H-40ZM0 0-80 0M0 0-40-58M0 0 40-58M0 0H80M0 0 40 58M0 0-40 58" fill="none"/>
+      <g fill="#eef2ff">
+        <circle cx="-80" cy="0" r="14"/>
+        <circle cx="-40" cy="-58" r="14"/>
+        <circle cx="40" cy="-58" r="14"/>
+        <circle cx="80" cy="0" r="14"/>
+        <circle cx="40" cy="58" r="14"/>
+        <circle cx="-40" cy="58" r="14"/>
+      </g>
+      <circle r="20" fill="#c7d2fe" stroke="#6366f1"/>
+    </g>
+
+    <!-- Shared buffer tiles above disk storage represent the cache actor. -->
+    <g transform="translate(1350 616)" stroke="#64748b" stroke-width="2" stroke-linejoin="round">
+      <rect x="-66" y="-58" width="108" height="42" rx="7" fill="#eef2ff"/>
+      <rect x="-53" y="-46" width="108" height="42" rx="7" fill="#dbeafe"/>
+      <rect x="-40" y="-34" width="108" height="42" rx="7" fill="#b9d8fa"/>
+      <path d="M-15-34V8M12-34V8M39-34V8" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+      <path d="M-57 39V67C-57 85 57 85 57 67V39" fill="#f8fafc"/>
+      <ellipse cy="39" rx="57" ry="14" fill="#eef2ff"/>
+      <path d="M-57 54C-57 72 57 72 57 54" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+    </g>
+
+    <!-- Four columns share the same text baselines and local left alignment. -->
+    <g font-size="32" fill="#0f172a">
+      <text x="104" y="762">Announce Manager</text>
+      <text x="484" y="762">Conn Manager</text>
+      <text x="864" y="762">DHT System</text>
+      <text x="1244" y="762">Cache Manager</text>
+    </g>
+    <g font-size="24">
+      <text x="104" y="796">Announces · Retry timers</text>
+      <text x="484" y="796">Peer protocol · Send / Receive</text>
+      <text x="864" y="796">Routing · Peer discovery</text>
+      <text x="1244" y="796">Shared buffers · Disk I/O</text>
+    </g>
+    </g>
+    <text x="780" y="908" text-anchor="middle" font-size="27" fill="#475569">Tokio schedules each loop independently</text>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1010" viewBox="0 0 1240 1010" role="img" aria-labelledby="title desc">
+  <title id="title">Block Buffer · Normal</title>
+  <desc id="desc">Time flows downward along the left axis. Conn Manager borrows slots from a block pool shared by the whole session; four slots are shown. Each received block takes one slot: the slot becomes a dashed hollow box and the block, labeled piece:block, sits in Transmit Manager, so free slots plus held blocks always equal four. Blocks of pieces 7 and 9 arrive while Cache Manager reads each piece from storage. A dashed purple box is a read in progress; a solid box with a check is a finished read. Read 7 finishes first and Cache Manager lends the piece 7 lease to Transmit Manager; read 9 is still in progress at the end. Transmit Manager writes 7:0 and 7:1 into the lease and returns two slots, while 9:0 keeps waiting. Conn Manager never waits.</desc>
+  <style>
+    text { font-family: 'DIN Condensed', 'Avenir Next Condensed', 'Arial Narrow', sans-serif; font-weight: 700; fill: #334155; }
+    .caption { font-family: 'Helvetica Neue', Arial, sans-serif; font-weight: 400; font-size: 16px; fill: #64748b; }
+    .count { font-size: 21px; fill: #475569; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 8px; }
+    .box { fill: #fbfcfe; stroke: #cbd5e1; stroke-width: 1.5; }
+    .block { fill: #b9d8fa; stroke: #94a3b8; stroke-width: 1.5; }
+    .free { fill: #edf8d6; stroke: #8bad56; stroke-width: 1.5; }
+    .lent { fill: none; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .reading { fill: #f3edfd; stroke: #ad92cf; stroke-width: 1.5; stroke-dasharray: 4 2.5; }
+    .read-done { fill: #eae1f8; stroke: #8b75b5; stroke-width: 1.5; }
+    .lease { fill: #eef2ff; stroke: #6366f1; stroke-width: 1.5; }
+    .flow { fill: none; stroke: #64748b; stroke-width: 1.8; marker-end: url(#arrow); }
+    .cache-flow { fill: none; stroke: #7952b3; stroke-width: 1.8; marker-end: url(#cache-arrow); }
+    .return-flow { fill: none; stroke: #6e9d39; stroke-width: 1.8; marker-end: url(#return-arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M2 1 8 5 2 9" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="cache-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M2 1 8 5 2 9" fill="none" stroke="#7952b3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="return-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M2 1 8 5 2 9" fill="none" stroke="#6e9d39" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <rect id="free" class="free" width="40" height="34" rx="6"/>
+    <rect id="lent" class="lent" width="40" height="34" rx="6"/>
+    <g id="b70"><rect class="block" width="40" height="34" rx="6"/><text x="20" y="25" text-anchor="middle" font-size="20">7:0</text></g>
+    <g id="b71"><rect class="block" width="40" height="34" rx="6"/><text x="20" y="25" text-anchor="middle" font-size="20">7:1</text></g>
+    <g id="b90"><rect class="block" width="40" height="34" rx="6"/><text x="20" y="25" text-anchor="middle" font-size="20">9:0</text></g>
+    <g id="r7"><rect class="reading" width="80" height="34" rx="6"/><text x="40" y="25" text-anchor="middle" font-size="20" fill="#56398c">Read 7</text></g>
+    <g id="r9"><rect class="reading" width="80" height="34" rx="6"/><text x="40" y="25" text-anchor="middle" font-size="20" fill="#56398c">Read 9</text></g>
+    <g id="r7done"><rect class="read-done" width="80" height="34" rx="6"/><text x="30" y="25" text-anchor="middle" font-size="20" fill="#56398c">Read 7</text><path d="M62 17.5l3.5 3.5 7-7" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="b91"><rect class="block" width="40" height="34" rx="6"/><text x="20" y="25" text-anchor="middle" font-size="20">9:1</text></g>
+  </defs>
+
+  <rect width="1240" height="1010" rx="16" fill="#fff"/>
+  <text x="64" y="70" font-size="46" fill="#0f172a">Block Buffer · Normal</text>
+  <text x="64" y="112" font-size="27" fill="#475569">Lease 7 arrives before the pool runs out</text>
+  <text x="77" y="165" text-anchor="middle" font-size="22" fill="#64748b">Time</text>
+  <path d="M77 181V840" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <g fill="#fff" stroke="#64748b" stroke-width="1.8"><circle cx="77" cy="260" r="4"/><circle cx="77" cy="390" r="4"/><circle cx="77" cy="520" r="4"/><circle cx="77" cy="650" r="4"/><circle cx="77" cy="780" r="4"/></g>
+  <g text-anchor="middle" font-size="32"><text x="228" y="172">Conn Manager</text><text x="610" y="172">Transmit Manager</text><text x="1084" y="172">Cache Manager</text></g>
+  <g text-anchor="middle"><text class="caption" x="228" y="200">Borrows from the shared pool</text><text class="caption" x="610" y="200">Groups blocks · writes leases</text><text class="caption" x="1084" y="200">Lends piece leases</text></g>
+  <g fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 6"><path d="M228 214V846M610 214V846M1084 214V846"/></g>
+
+  <!-- Each row: free slots + held blocks = 4. -->
+  <rect class="box" x="112" y="228" width="232" height="64" rx="12"/><g transform="translate(136 243)"><use href="#free"/><use href="#free" x="48"/><use href="#free" x="96"/><use href="#free" x="144"/></g>
+  <rect class="box" x="494" y="228" width="232" height="64" rx="12"/>
+  <text class="count" x="228" y="318">session pool · 4 free</text><text class="count" x="610" y="318">0 held</text>
+
+  <rect class="box" x="112" y="358" width="232" height="64" rx="12"/><g transform="translate(136 373)"><use href="#lent"/><use href="#free" x="48"/><use href="#free" x="96"/><use href="#free" x="144"/></g>
+  <path class="flow" d="M352 394H484"/><text class="caption" x="419" y="382" text-anchor="middle">Pass 7:0</text>
+  <rect class="box" x="494" y="358" width="232" height="64" rx="12"/><use href="#b70" x="518" y="373"/>
+  <text class="count" x="228" y="448">3 free</text><text class="count" x="610" y="448">1 held</text>
+  <path class="cache-flow" d="M734 394H982"/><text class="caption" x="858" y="382" text-anchor="middle">Request piece 7</text>
+  <rect class="box" x="992" y="358" width="184" height="64" rx="12"/><use href="#r7" x="1000" y="373"/>
+  <text class="count" x="1084" y="448">7 reading</text>
+
+  <rect class="box" x="112" y="488" width="232" height="64" rx="12"/><g transform="translate(136 503)"><use href="#lent"/><use href="#lent" x="48"/><use href="#lent" x="96"/><use href="#free" x="144"/></g>
+  <path class="flow" d="M352 524H484"/><text class="caption" x="419" y="512" text-anchor="middle">Pass 9:0, 7:1</text>
+  <rect class="box" x="494" y="488" width="232" height="64" rx="12"/><use href="#b70" x="518" y="503"/><use href="#b90" x="566" y="503"/><use href="#b71" x="614" y="503"/>
+  <text class="count" x="228" y="578">1 free</text><text class="count" x="610" y="578">3 held</text>
+  <path class="cache-flow" d="M734 524H982"/><text class="caption" x="858" y="512" text-anchor="middle">Request piece 9</text>
+  <rect class="box" x="992" y="488" width="184" height="64" rx="12"/><use href="#r7" x="1000" y="503"/><use href="#r9" x="1088" y="503"/>
+  <text class="count" x="1084" y="578">7, 9 reading</text>
+
+  <rect class="box" x="112" y="618" width="232" height="64" rx="12"/><g transform="translate(136 633)"><use href="#lent"/><use href="#free" x="48"/><use href="#free" x="96"/><use href="#free" x="144"/></g>
+  <path class="return-flow" d="M486 654H354"/><text class="caption" x="419" y="642" text-anchor="middle">Return 2 slots</text>
+  <rect class="box" x="494" y="618" width="232" height="64" rx="12"/><use href="#b90" x="566" y="633"/>
+  <text class="count" x="228" y="708">3 free</text><text class="count" x="610" y="708">1 held</text>
+  <rect class="lease" x="742" y="618" width="176" height="64" rx="12"/><text x="754" y="658" font-size="20" fill="#3730a3">Lease 7</text><use href="#b70" x="818" y="633"/><use href="#b71" x="866" y="633"/>
+  <text class="caption" x="830" y="708" text-anchor="middle">Transmit writes 7:0, 7:1</text>
+  <path class="cache-flow" d="M988 654H928"/><text class="caption" x="956" y="642" text-anchor="middle">Lease 7</text>
+  <rect class="box" x="992" y="618" width="184" height="64" rx="12"/><use href="#r7done" x="1000" y="633"/><use href="#r9" x="1088" y="633"/>
+  <text class="count" x="1084" y="708">7 done · 9 reading</text>
+
+  <rect class="box" x="112" y="748" width="232" height="64" rx="12"/><g transform="translate(136 763)"><use href="#lent"/><use href="#lent" x="48"/><use href="#free" x="96"/><use href="#free" x="144"/></g>
+  <path class="flow" d="M352 784H484"/><text class="caption" x="419" y="772" text-anchor="middle">Pass 9:1</text>
+  <rect class="box" x="494" y="748" width="232" height="64" rx="12"/><use href="#b90" x="518" y="763"/><use href="#b91" x="566" y="763"/>
+  <text class="count" x="228" y="838">2 free</text><text class="count" x="610" y="838">2 held</text>
+  <rect class="box" x="992" y="748" width="184" height="64" rx="12"/><use href="#r9" x="1088" y="763"/>
+  <text class="count" x="1084" y="838">9 reading</text>
+
+  <rect x="112" y="862" width="806" height="68" rx="12" fill="#edf8d6" stroke="#8bad56" stroke-width="1.5"/>
+  <text x="515" y="893" text-anchor="middle" font-size="25">Free slots remain · Conn keeps receiving</text>
+  <text class="caption" x="515" y="917" text-anchor="middle">Lease 7 takes only 7:0 and 7:1 · piece 9 blocks wait for lease 9</text>
+
+  <rect class="free" x="64" y="956" width="28" height="24" rx="5"/><text x="102" y="976" font-size="22">Free slot</text>
+  <rect class="lent" x="206" y="956" width="28" height="24" rx="5"/><text x="244" y="976" font-size="22">Slot lent out</text>
+  <rect class="block" x="382" y="954" width="40" height="28" rx="5"/><text x="402" y="975" text-anchor="middle" font-size="18">A:B</text><text x="432" y="976" font-size="22">Block B of piece A</text>
+  <rect class="lease" x="618" y="956" width="28" height="24" rx="5"/><text x="656" y="976" font-size="22">Lease: borrowed piece cache</text>
+  <text x="1176" y="976" text-anchor="end" font-size="22" fill="#475569">free slots + held blocks = 4</text>
+</svg>
