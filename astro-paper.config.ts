@@ -8,7 +8,7 @@ export default defineAstroPaperConfig({
     author: "Me",
     // profile: "https://satna.ing",
     ogImage: "default-og.jpg",
-    lang: "zh,en",
+    lang: "en",
     timezone: "Asia/Shanghai",
     dir: "ltr",
   },
