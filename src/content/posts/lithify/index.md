@@ -23,6 +23,7 @@ DHT 可能是个例外，它更像是 BitTorrent 里孤立的部分，在其他�
 让我们正式开始吧。
 
 ## BitTorrent 是什么
+
 对于不熟悉 BitTorrent 的读者，我简要介绍一下什么是 BitTorrent。在常见的 client/server 结构下，client 从 server 下载数据。下载的人越多，server 的负荷越大，每个人能分到的下载带宽就更少，client 的表现就是下载慢。
 
 BitTorrent 的目标就是让 client 和 client 之间互相传输数据：每个 client 既从其他人（BitTorrent 术语叫 peer）那里下载数据，也同时向其他人上传数据。某种程度上，可以认为 server 也是一个 client。
@@ -40,16 +41,19 @@ BitTorrent 是 P2P 的代表性应用（如果不是最有代表性的应用的�
 这两件事，再加上我想挑战一下自己，让我产生了自己写一个 client 的想法。我写它，不是因为它简单，而是因为它复杂。HTTP 是 client 和 server 一对一通信，BitTorrent client 却要同时和多个 peer 通信、协调。真正写起来，还是遇到了不少没预见的问题。
 
 ## 我给 Client 定了哪些目标
+
 在开始前，我先给我的 client 立了几个大目标（目标要大，这样才能遇到无法满足的问题，才能决定怎么取舍，才有挑战）
- 1. 速度快。谁不喜欢下载得快呢？
- 2. 资源消耗少。我还要在树莓派上运行呢，资源并不是那么充足的。
- 3. 指令立刻响应。还记得我的 web UI 曾经卡住？
+
+1.  速度快。谁不喜欢下载得快呢？
+2.  资源消耗少。我还要在树莓派上运行呢，资源并不是那么充足的。
+3.  指令立刻响应。还记得我的 web UI 曾经卡住？
 
 ## BitTorrent 基础知识
 
 在具体讲设计之前，先介绍一些 BitTorrent 的基础知识。
 
 ### torrent 文件
+
 torrent 文件是待下载内容的元数据，记录了目录结构。所有文件在逻辑上被视为一个整体，再拆成 piece 和 block。通常总共有 2000–4000 个 piece，每个 piece 附带一个哈希；block 是传输时的单元，固定 16 KiB。torrent 的身份由 info_hash 标识：info_hash = SHA1(.torrent 文件中 info 字典的原始 bencode 编码字节)
 
 简单来说，不管下载的是几个文件，在 torrent client 的视角里，都只有一个大文件。这个大文件拆成许多 piece，每个 piece 附带一个 hash，client 可以检查每一个 piece 是否有效。而一个 piece 又由很多 16 KiB 的 block 组成，这些 block 是 peer 之间传输数据的固定单元。
@@ -57,9 +61,11 @@ torrent 文件是待下载内容的元数据，记录了目录结构。所有文
 ![Torrent files, pieces, blocks and hashes](torrent-layout.svg)
 
 ### bencode
+
 bencode 是一种序列化和反序列化的标准，类似 JSON。这篇文章里不会涉及太多细节。
 
 ### tracker
+
 为了实现 P2P，首先要知道还有哪些 peer 对这个 torrent 感兴趣，才能知道可以从哪些 peer 下载。tracker 是一种中心化服务，记录了某个 info hash 当前有哪些活跃 peer。向 tracker 请求其他节点以及声明自身存在的消息，叫 announce。
 
 ## Lithify 的总体设计
@@ -93,6 +99,7 @@ bencode 是一种序列化和反序列化的标准，类似 JSON。这篇文章�
 图里标黄的 Expensive work，指的是写数据、更新 piece 状态、选新的 block 向 peer 请求这些工作。方案一每来一条消息就触发一遍；方案二积累几条消息后一起处理，从而减少消息分发和调度的次数。
 
 ### Piece Picker：决定 piece 的下载顺序？
+
 一个 torrent 被拆成很多 piece，先下哪个？
 
 不同的 client 有不同的目标：
@@ -163,6 +170,7 @@ slot time 的单位是秒，这是有意设计的：我用 1/slot_time 作为带
 slot time 的统计方式可以按需调整，只需保证单位仍是秒。实现里，每个 piece 中最后到达的几个 block，其请求者的 slot time 会相应变大，这进一步缓解了慢 peer 拖住整个 piece 的问题。（更深一层的原因是，这种方法让 peer 和 scheduler 的 slot time 之和，与 piece 的 slot time 保持守恒。）
 
 ### 带宽控制 BW control
+
 为了尽量下载得快，最好按照 peer 的能力发送对应的请求，但首先怎么知道一个 peer 能提供多少带宽？
 
 每个 peer 的速度不同，要想获得最快的下载速度，就要先测出对方的可用带宽。测带宽时要让链路一直有数据在传。如果一次只发一个请求，我们就测不出高 RTT、高带宽链路的真实容量，所以一次要发一批请求。但发得太多，请求会在对方那里排队，把 RTT 推高。怎样在拿到最大带宽的同时，保持尽量低的延迟？
@@ -325,6 +333,7 @@ loop {
 每收到一个 16 KiB 的 block 就写一次盘，一次写入的固定开销全摊在这 16 KiB 上。校验也需要整块 piece 的数据，如果先写入磁盘、再读回来计算 SHA1，就会多一次磁盘读取。所以我们在内存里放一层 cache：block 先在 cache 缓冲区中合并成大块，再写入磁盘，SHA1 也直接在内存里计算。
 
 #### Why not mmap?
+
 我读过一篇文章，讲数据库为什么不该用 mmap。这些理由放在这里同样成立：
 
 1. 缺页的时机无法控制。写入 16 KiB 时如果正好缺页，操作系统要先把文件页读进内存，整个任务就会阻塞在这里，和「指令立刻响应」冲突。
@@ -365,6 +374,7 @@ Part 4 来得最早，按 hash 顺序却排在最后，所以还不能把它读�
 ![4 sub-pieces complete out of order. Each hashed sub-piece becomes evictable after its flush completes.](cache-incremental-sha1.svg)
 
 #### 避免 thrashing
+
 没有进展的 dirty 缓冲区不能一直占着 slot：如果不驱逐它，slot 耗尽后就没有可用的缓存，下载就被阻塞了。
 
 回收缓存时，常见回收方法是按 LRU 回收，但如果回收时不加限制，也会出问题。缓存一紧张，排队等 slot 的请求就多，要驱逐的 slot 也多。如果驱逐频繁到连一直有新 block 到来的活跃 piece 也会被驱逐，那就会产生恶性循环：slot 写回之后变成 clear，随即被驱逐。可同一段 sub-piece 的下一个 block 马上就到，cache 只能再把它从磁盘读回来，同一段 sub-piece 马上又被读回 cache，也就是上一次驱逐是完全无用的。
@@ -374,6 +384,7 @@ Part 4 来得最早，按 hash 顺序却排在最后，所以还不能把它读�
 我们的做法是加一个时间限制：只有距离上次写入超过 3 秒的 dirty 缓冲区，才会被写回。3 秒没有新的 block，说明这段 sub-piece 的写入已经停下，这时驱逐它，不太可能马上又被调回。而还在接收 block 的，即使 slot 紧张也不写回。代价是这些数据至少多占 3 秒缓存，等待 slot 的请求也要跟着推迟。
 
 #### Flush and copy on write
+
 写回要花时间。这段时间里又有 block 要写进同一段缓冲区，最直接的做法是等写回结束，可这样写入方就被磁盘拖住了，违背了指令立即响应的目标。另一种做法是每次写回前先复制一份交给后台，谁也不用等，可大多数写回期间根本没有新写入，这次复制就白做了。
 
 我们的做法是 copy on write，把复制推迟到真正需要的那一刻：写回期间没人来写，就不复制；真有写入，才复制一次。
